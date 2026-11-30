@@ -1846,3 +1846,8 @@ logged_utc,week,game_id,away_team,home_team,kickoff_utc,market_spread,market_tot
 2026-11-29T22:04:16Z,14,401869545,Texas,Georgia,2026-12-05 21:00:00+00:00,-9.5,44.5,Consensus (9 books)
 2026-11-29T22:04:16Z,14,401869532,North Texas,UTSA,2026-12-06 01:00:00+00:00,-7.5,52.5,Consensus (9 books)
 2026-11-29T22:04:16Z,14,401869534,Indiana,UCLA,2026-12-06 01:00:00+00:00,14.0,39.5,Consensus (9 books)
+2026-11-30T02:03:23Z,14,401869535,Jacksonville State,Liberty,2026-12-04 23:00:00+00:00,-13.5,51.5,Consensus (9 books)
+2026-11-30T02:03:23Z,14,401869533,Texas Tech,Utah,2026-12-05 01:00:00+00:00,-2.5,61.5,Consensus (8 books)
+2026-11-30T02:03:23Z,14,401874049,North Dakota State,New Mexico,2026-12-05 02:00:00+00:00,-7.0,39.5,Consensus (9 books)
+2026-11-30T02:03:23Z,14,401869534,Indiana,UCLA,2026-12-06 01:00:00+00:00,14.0,39.0,Consensus (9 books)
+2026-11-30T02:03:23Z,14,401869532,North Texas,UTSA,2026-12-06 01:00:00+00:00,-7.5,53.0,Consensus (9 books)
