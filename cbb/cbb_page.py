@@ -339,6 +339,8 @@ table.bt td{font-family:'IBM Plex Mono',monospace;color:var(--ink)}
 table.bt tr.hl td{background:var(--accent-soft);color:var(--accent)}
 table.bt .rec{display:block;color:var(--ink-faint);font-size:11px;white-space:nowrap}table.bt tr.hl .rec{color:var(--accent)}
 table.bt .pos{color:var(--win)}table.bt .neg{color:var(--loss)}
+.alert{margin:14px 0;padding:12px 14px;border-radius:10px;background:#b3261e;color:#fff;font-size:14px;line-height:1.45}
+.alert ul{margin:6px 0 0 18px;padding:0}.alert.amber{background:#f6e7b8;color:#4a3800}
 code{font-size:12px;color:var(--ink-soft)}.play .res{margin-left:0}
 .play-res{grid-column:2;text-align:right}
 @media(max-width:900px){.sc-wrap{grid-template-columns:1fr}.filters.cbb{grid-template-columns:1fr 1fr}}
@@ -346,7 +348,20 @@ code{font-size:12px;color:var(--ink-soft)}.play .res{margin-left:0}
 '''
 
 
-def render(board, graded, entries, today, now, side_play, total_play):
+def banner(st):
+    """Red banner for anything that breaks the test (paused snapshots, missing prices); amber for warnings."""
+    if not st:
+        return ''
+    out = ''
+    if st.get('problems'):
+        out += ('<div class="alert"><b>Data problem &mdash; results below are incomplete.</b><ul>'
+                + ''.join(f'<li>{e(p)}</li>' for p in st['problems']) + '</ul></div>')
+    if st.get('warnings'):
+        out += '<div class="alert amber">' + ' '.join(e(w) for w in st['warnings']) + '</div>'
+    return out
+
+
+def render(board, graded, entries, today, now, side_play, total_play, st=None):
     g = graded if graded is not None and len(graded) else None
     s_side = stats(g[g.side_edge.abs() >= side_play], 'side_result', 'side_clv') if g is not None else None
     s_tot = stats(g[g.total_edge.abs() >= total_play], 'total_result', 'total_clv') if g is not None else None
@@ -379,6 +394,7 @@ def render(board, graded, entries, today, now, side_play, total_play):
   </div>
 </header>
 
+{banner(st)}
 <div class="warn"><b>No SAIF capital until the gates are met.</b> Every game is logged at this morning&rsquo;s line and graded the next day against its closing line. The test is whether the line moves our way (CLV), not the win&ndash;loss record.</div>
 
 <div class="sc-wrap">{scorecard('Sides', s_side, side_play)}{scorecard('Totals', s_tot, total_play)}</div>

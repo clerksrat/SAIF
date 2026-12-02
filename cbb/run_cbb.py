@@ -282,7 +282,13 @@ def main():
         for c, src in (('entry_spread', 'entry_spread'), ('entry_total', 'entry_total'), ('entry_src', 'entry_src')):
             m = board.game_id.isin(logged.index)
             board.loc[m, c] = board.loc[m, 'game_id'].map(logged[src])
-    html = cbb_page.render(board, graded, entries, today, now, SIDE_PLAY, TOTAL_PLAY)
+    try:                                   # health status -> red banner on the page + cloud daily check
+        import status
+        st = status.write(today, now, len(board), n_odds)
+    except Exception as e:  # noqa: BLE001
+        print(f'[status] failed: {type(e).__name__}: {e}')
+        st = {'problems': [f'Health status could not be built ({type(e).__name__}).'], 'warnings': []}
+    html = cbb_page.render(board, graded, entries, today, now, SIDE_PLAY, TOTAL_PLAY, st)
     (ROOT / 'docs' / 'cbb.html').write_text(html, encoding='utf-8')
     print(f'Wrote docs/cbb.html')
     if a.push:
