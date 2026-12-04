@@ -189,7 +189,8 @@ def main():
     cmap = conf_map()
     closes = load_closes(state)
     from saif_policy import load_entries
-    ent = load_entries(state)
+    from saif_policy import orient_entries
+    ent = orient_entries(load_entries(state), board)
     ent = {int(x['game_id']): x for x in ent.to_dict('records')} if len(ent) else {}
     rows = []
     for _, r in board.iterrows():

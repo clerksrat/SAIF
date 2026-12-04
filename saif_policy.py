@@ -99,6 +99,41 @@ def load_entries(state_dir):
     return pd.read_csv(f)
 
 
+def orient_entries(ent, wk):
+    """Re-express locked entries in the home/away orientation of `wk` (the current board / graded week).
+    Neutral-site games can be listed the other way round between pulls (e.g. a conference title game: UCLA 'home'
+    when the entry locked, Indiana 'home' now). The entry CSV is the locked record and is never rewritten; this
+    flips its home-relative fields at read time so 'UCLA +14' can't turn into 'Indiana +14'."""
+    if ent is None or not len(ent) or wk is None or not len(wk):
+        return ent
+    ent = ent.copy()
+    cur = {int(g): (h, a) for g, h, a in zip(wk['game_id'], wk['home_team'], wk['away_team'])}
+    neg = ['entry_spread_home', 'alpha_margin', 'beta_margin', 'gamma_margin', 'raw_edge', 'saif_edge',
+           'beta_saif_edge', 'gamma_raw_gap']
+    swap = [('home_team', 'away_team'), ('best_home_spread', 'best_away_spread'), ('best_home_books', 'best_away_books'),
+            ('qb_home_flag_at_entry', 'qb_away_flag_at_entry'), ('home_conf', 'away_conf')]
+    n = 0
+    for i, r in ent.iterrows():
+        try:
+            ch = cur.get(int(r['game_id']))
+        except (TypeError, ValueError):
+            continue
+        if not ch or not (r['home_team'] == ch[1] and r['away_team'] == ch[0]):
+            continue
+        for c in neg:
+            if c in ent and pd.notna(r[c]):
+                ent.at[i, c] = -float(r[c])
+        for a, b in swap:
+            if a in ent and b in ent:
+                ent.at[i, a], ent.at[i, b] = r[b], r[a]
+        if isinstance(r.get('pick'), str) and r['pick'] in ('home', 'away'):
+            ent.at[i, 'pick'] = 'away' if r['pick'] == 'home' else 'home'
+        n += 1
+    if n:
+        print(f'[entries] {n} locked entr{"y" if n == 1 else "ies"} re-oriented (game listed home/away reversed since lock)', flush=True)
+    return ent
+
+
 def pick_ticket(quotes_json, side, asof=None):
     """Best acceptable executable quote for `side` (points from the bettor's side, e.g. +7.5 / -3.0).
     Returns (ticket or None, text of every EXEC_BOOKS quote seen with its timestamp and why it was excluded)."""

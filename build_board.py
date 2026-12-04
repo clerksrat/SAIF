@@ -469,7 +469,8 @@ def attach_conferences(wk, state, week):
 
 def attach_entries(wk, state):
     from saif_policy import load_entries
-    ent = load_entries(state)
+    from saif_policy import orient_entries
+    ent = orient_entries(load_entries(state), wk)
     cols = {'entry_spread_home': 'entry_spread_home', 'locked_utc': 'entry_locked_utc', 'saif_edge': 'entry_saif_edge',
             'play': 'entry_play', 'pick': 'entry_pick', 'best_home_spread': 'entry_best_home',
             'best_away_spread': 'entry_best_away', 'best_home_books': 'entry_best_home_books',
