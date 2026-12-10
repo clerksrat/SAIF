@@ -1,17 +1,19 @@
 {
- "date": "2026-12-09",
- "written_utc": "2026-12-09T15:15:01+00:00",
- "board_games": 38,
- "board_with_odds": 35,
+ "date": "2026-12-10",
+ "written_utc": "2026-12-10T15:15:01+00:00",
+ "board_games": 15,
+ "board_with_odds": 15,
  "problems": [],
- "warnings": [],
- "credits_remaining": 315,
- "credits_checked_utc": "2026-12-09T15:15:12+00:00",
+ "warnings": [
+  "Odds API credits low: 291 left; snapshots pause below 150."
+ ],
+ "credits_remaining": 291,
+ "credits_checked_utc": "2026-12-10T15:15:10+00:00",
  "snapshots_paused": false,
- "shadow_rows_today": 38,
- "fd_quote_share": 0.92,
- "dk_quote_share": 0.92,
- "br_quote_share": 0.89,
- "close_rows_yesterday": 51,
- "last_close_snapshot_utc": "2026-12-09T02:15:02+00:00"
+ "shadow_rows_today": 15,
+ "fd_quote_share": 1.0,
+ "dk_quote_share": 1.0,
+ "br_quote_share": 1.0,
+ "close_rows_yesterday": 49,
+ "last_close_snapshot_utc": "2026-12-10T02:45:01+00:00"
 }
