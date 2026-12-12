@@ -10,19 +10,23 @@
 #   every 15 min 11:00-23:45   CBB timestamped close snapshot (only calls the API when a game tips
 #                  within 30 min, max one call per 45 min, paused below 150 credits)
 # All times America/New_York.
+#   bash install_cron.sh --no-football   off-season: basketball jobs only (football jobs removed; rerun without the flag to restore)
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p logs
 chmod +x run_week.sh
 BASE="cd $PWD && . .venv/bin/activate"
-( crontab -l 2>/dev/null | grep -v -e 'run_week.sh' -e 'snapshot_close.py' -e 'run_cbb.py' -e 'snapshot_cbb_close.py' -e '^CRON_TZ=' || true ;
+FB=1; [ "${1:-}" = "--no-football" ] && FB=0
+( crontab -l 2>/dev/null | grep -v -e 'run_week.sh' -e 'snapshot_close.py' -e 'run_cbb.py' -e 'snapshot_cbb_close.py' -e '^CRON_TZ=' -e 'football paused' || true ;
   echo "CRON_TZ=America/New_York"
-  echo "0 17,21 * * 0 $BASE && ./run_week.sh auto --push >> logs/run.log 2>&1"
-  echo "0 18 * * 1-5 $BASE && ./run_week.sh auto --push >> logs/run.log 2>&1"
-  echo "0 9 * * 1 $BASE && ./run_week.sh monday --push >> logs/run.log 2>&1"
-  echo "0 9 * * 2-5 $BASE && ./run_week.sh auto --push >> logs/run.log 2>&1"
-  echo "0 8 * * 6 $BASE && ./run_week.sh auto --push >> logs/run.log 2>&1"
-  echo "*/30 11-23 * * * $BASE && python3 snapshot_close.py >> logs/close.log 2>&1"
+  if [ "$FB" = 1 ]; then
+    echo "0 17,21 * * 0 $BASE && ./run_week.sh auto --push >> logs/run.log 2>&1"
+    echo "0 18 * * 1-5 $BASE && ./run_week.sh auto --push >> logs/run.log 2>&1"
+    echo "0 9 * * 1 $BASE && ./run_week.sh monday --push >> logs/run.log 2>&1"
+    echo "0 9 * * 2-5 $BASE && ./run_week.sh auto --push >> logs/run.log 2>&1"
+    echo "0 8 * * 6 $BASE && ./run_week.sh auto --push >> logs/run.log 2>&1"
+    echo "*/30 11-23 * * * $BASE && python3 snapshot_close.py >> logs/close.log 2>&1"
+  else echo "# football paused (off-season): bash install_cron.sh to restore"; fi
   echo "15 10 * * * $BASE && python3 cbb/run_cbb.py --push >> logs/cbb.log 2>&1"
   echo "*/15 11-23 * * * $BASE && python3 cbb/snapshot_cbb_close.py >> logs/cbb_close.log 2>&1" ) | crontab -
 echo "Cron installed:"
