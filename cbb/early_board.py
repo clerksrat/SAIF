@@ -24,8 +24,11 @@ NAMES = {'fanduel': 'FanDuel', 'draftkings': 'DraftKings', 'betrivers': 'BetRive
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--skip-pull', action='store_true')
+    ap.add_argument('--now', help=argparse.SUPPRESS)   # testing only
     a = ap.parse_args()
     now = datetime.now(timezone.utc)
+    if a.now:
+        now = pd.Timestamp(a.now, tz='UTC').to_pydatetime()
     today = now.astimezone(ET).date()
     f = HERE / 'state' / 'early_quotes.csv'
     if not f.exists():
@@ -39,9 +42,8 @@ def main():
     todays, games = project(today)
     m = Matcher(sorted(set(games.homeTeam) | set(games.awayTeam)))
     q = q.assign(home=q.home_team.map(m.team), away=q.away_team.map(m.team)).dropna(subset=['home', 'away'])
-    p2 = pd.concat([todays, todays.rename(columns={'homeTeam': 'awayTeam', 'awayTeam': 'homeTeam'})])
-    j = q.merge(p2[['homeTeam', 'awayTeam', 'model_total', 'tip']].rename(columns={'homeTeam': 'home', 'awayTeam': 'away'}),
-                on=['home', 'away'])
+    p2 = pd.concat([todays, todays.rename(columns={'home': 'away', 'away': 'home'})])
+    j = q.merge(p2[['home', 'away', 'model_total', 'tip']], on=['home', 'away'])
     j['edge'] = j.model_total - j.total
     j = j[j.edge.abs() >= EDGE].copy()
     j['side'] = j.edge.gt(0).map({True: 'Over', False: 'Under'})
