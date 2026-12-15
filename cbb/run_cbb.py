@@ -275,6 +275,11 @@ def main():
         shadow.log_shadow(today, now)
     except Exception as e:  # noqa: BLE001
         print(f'[shadow v1] skipped: {type(e).__name__}: {e}')
+    try:                                   # paper-only candidate adjustments (cbb/candidates.py); never blocks the board
+        import candidates
+        candidates.log(board, now, SEASON)
+    except Exception as e:  # noqa: BLE001
+        print(f'[candidates] skipped: {type(e).__name__}: {e}')
     graded = grade(games, cb, teams)
     entries = pd.read_csv(ENTRIES) if ENTRIES.exists() else pd.DataFrame()
     if len(entries) and len(board):   # show the LOGGED entry line, not a later rerun's line
