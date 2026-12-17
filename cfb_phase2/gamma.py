@@ -126,8 +126,10 @@ def api(path, params):
 
 
 def build(season, week):
-    games = api('/games', {'year': season, 'week': week, 'seasonType': 'regular', 'classification': 'fbs'})
-    elo = {r['team']: r.get('elo') for r in api('/ratings/elo', {'year': season, 'week': week})}
+    post = week >= 16   # pseudo-week 16 = all bowls + CFP
+    games = api('/games', {'year': season, 'seasonType': 'postseason', 'classification': 'fbs'} if post else
+                {'year': season, 'week': week, 'seasonType': 'regular', 'classification': 'fbs'})
+    elo = {r['team']: r.get('elo') for r in api('/ratings/elo', {'year': season} if post else {'year': season, 'week': week})}
     talent = {r['team']: r.get('talent') for r in api('/talent', {'year': season})}
     wepa_raw = api('/wepa/team/season', {'year': season})
     adv_raw = api('/stats/season/advanced', {'year': season, 'endWeek': week - 1, 'excludeGarbageTime': 'false'})
@@ -154,7 +156,7 @@ def build(season, week):
     rows = []
     for g in games:
         h, aw = g.get('homeTeam'), g.get('awayTeam')
-        r = {'id': g.get('id'), 'start_date': g.get('startDate'), 'season': season, 'season_type': 'regular', 'week': week,
+        r = {'id': g.get('id'), 'start_date': g.get('startDate'), 'season': season, 'season_type': 'postseason' if post else 'regular', 'week': week,
              'neutral_site': bool(g.get('neutralSite')), 'home_team': h, 'home_conference': g.get('homeConference'),
              'away_team': aw, 'away_conference': g.get('awayConference')}
         r.update(team_cols(h, 'home'))

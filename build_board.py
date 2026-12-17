@@ -52,7 +52,8 @@ FEATURE_LABELS = {
 def load_games(data_dir, season):
     for f in glob.glob(str(data_dir / 'raw' / '*.json')):
         d = json.load(open(f))
-        if d['request']['endpoint'] == '/games' and d['request']['params'].get('year') == season:
+        if d['request']['endpoint'] == '/games' and d['request']['params'].get('year') == season \
+                and d['request']['params'].get('seasonType', 'regular') == 'regular':
             return d['data']
     raise SystemExit(f'No cached /games response for {season} in {data_dir}/raw -- run saif_pull_all.py first.')
 

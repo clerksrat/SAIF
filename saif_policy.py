@@ -68,6 +68,7 @@ def in_band(raw_edge, key='band_1p5_3'):
     return lo <= abs(raw_edge) < hi
 MIN_BOOKS = 3           # consensus must cover at least this many books before an entry locks
 ENTRIES_FILE = 'cfb_entries.csv'
+POSTSEASON_WEEK = 16   # bowls + CFP pseudo-week: signals are recorded and graded, never official plays
 
 ENTRY_COLS = ['game_id', 'week', 'home_team', 'away_team', 'kickoff_utc', 'locked_utc', 'lines_asof',
               'line_provider', 'n_books', 'entry_spread_home', 'best_home_spread', 'best_home_books',
@@ -201,6 +202,8 @@ def lock_entries(wk, week, state_dir, now=None):
         skip = ''
         if qualifies and ((side == 'home' and hf == 'STALE') or (side == 'away' and af == 'STALE')):
             skip = 'QB1 out at entry (model cannot see it)'
+        if qualifies and not skip and week >= POSTSEASON_WEEK:
+            skip = 'postseason: opt-outs / portal not modeled (paper only)'
         ticket, exec_list = pick_ticket(getattr(r, 'book_quotes', ''), side, getattr(r, 'lines_asof', None))
         play = qualifies and not skip       # the SIGNAL; executability is exec_status
         model_side = float(r.independent_margin) if side == 'home' else -float(r.independent_margin)

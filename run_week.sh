@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 MODE="${1:?usage: ./run_week.sh <monday|auto|week> [--push]}"
 if [ "$MODE" = "auto" ] || [ "$MODE" = "monday" ]; then   # 2026 Week 1 = Sat Sep 5
-  WEEK=$(python3 -c "import math,datetime as d;print(math.ceil((d.date.today()-d.date(2026,9,5)).days/7)+1)")
+  WEEK=$(python3 -c "import math,datetime as d;print(min(16, math.ceil((d.date.today()-d.date(2026,9,5)).days/7)+1))")   # 16 = bowls + CFP (one pseudo-week)
 else
   WEEK="$MODE"
 fi
@@ -29,6 +29,10 @@ if [ "$MODE" = "monday" ]; then
   else
     echo "No board saved for week $PREV -- nothing to grade"
   fi
+fi
+
+if [ "$WEEK" -ge 16 ] && [ -f "state/week${WEEK}_scored.pkl" ]; then   # postseason: grade finished bowls every run
+  python3 grade_week.py "$WEEK" && python3 update_performance.py || echo "WARNING: postseason grading failed"
 fi
 
 python3 cfb_phase2/gamma.py build --week "$WEEK" || echo "WARNING: Gamma shadow build failed -- board builds without it"

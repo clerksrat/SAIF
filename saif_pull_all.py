@@ -150,7 +150,7 @@ def purge_live_season_cache(out, season):
             files.append((p, saved))
     last_kick = {}   # week -> latest kickoff that week, from the previously cached schedule
     for _, saved in files:
-        if saved['request'].get('endpoint') == '/games':
+        if saved['request'].get('endpoint') == '/games' and saved['request'].get('params', {}).get('seasonType') != 'postseason':
             for g in saved.get('data', []):
                 k = _ts(g.get('startDate'))
                 if k and g.get('week') is not None:
@@ -166,7 +166,7 @@ def purge_live_season_cache(out, season):
                 k = int(params['endWeek'])
                 kicks = [t for w, t in last_kick.items() if w <= k]
                 keep = bool(kicks) and got.timestamp() >= max(kicks).timestamp() + STATS_FINAL_AFTER_H * 3600
-            elif endpoint == '/lines' and params.get('week') is not None:
+            elif endpoint == '/lines' and params.get('week') is not None and params.get('seasonType') != 'postseason':
                 t = last_kick.get(int(params['week']))
                 keep = t is not None and got.timestamp() >= t.timestamp() + LINES_FINAL_AFTER_H * 3600
         if keep:
@@ -184,7 +184,8 @@ def run_cfbd(out, season, max_week=None):
     args = argparse.Namespace(
         out=str(out), years=[2022, 2023, 2024, 2025, season], start_week=0, end_week=14,
         prior_weight=4, providers=['Bovada', 'ESPN Bet'], offline=False,
-        cache_source=str(HERE / 'cfb_expanded_data'), max_week=max_week)
+        cache_source=str(HERE / 'cfb_expanded_data'), max_week=max_week,
+        postseason=bool(max_week and max_week >= 16))
     collector.pull(args)
     try:
         calls = json.loads((Path(out) / 'run_summary.json').read_text())['network_requests_this_run']

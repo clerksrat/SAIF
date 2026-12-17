@@ -29,6 +29,8 @@ EXTRA = ['passingPlays.ppa','rushingPlays.ppa','passingPlays.successRate',
          'standardDowns.ppa','passingDowns.ppa','powerSuccess','stuffRate',
          'lineYards','secondLevelYards','openFieldYards',
          'fieldPosition.averageStart','havoc.frontSeven','havoc.db']
+
+POST_WEEK=16  # bowls + CFP as one pseudo-week (regular season is weeks 1-15)
 
 def atomic_json(path, value):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
@@ -307,6 +309,28 @@ def pull(args):
                 if game.get('homeClassification')!='fbs' or game.get('awayClassification')!='fbs':continue
                 try:rows.append(make_row(game,year,week,adv,counts,prior,pc,args.prior_weight,lines,args.providers,schedule))
                 except ValueError as e:issues.append({'game_id':game.get('id'),'season':year,'week':week,'reason':str(e)})
+            atomic_csv(out/'weekly'/f'{year}_w{week}.csv',rows)
+            allrows.extend(rows)
+            atomic_csv(out/'expanded_features.csv',allrows)
+            atomic_json(out/'excluded_rows.json',issues)
+        # Postseason (live season only): every bowl / playoff game becomes pseudo-week POST_WEEK, scored on stats through
+        # the last regular-season week. CFBD's own postseason 'week' numbers restart at 1, so we overwrite them.
+        if getattr(args,'postseason',False) and year==max(args.years):
+            week=POST_WEEK
+            post=[dict(g,week=POST_WEEK) for g in client.get('/games',{'year':year,'seasonType':'postseason'})]
+            done=[g['week'] for g in schedule if g.get('completed') is True and g.get('week') is not None]
+            last_reg=max(done) if done else 14
+            print(f'{year} postseason: {len(post)} games as week {POST_WEEK}, stats through week {last_reg}',flush=True)
+            adv=team_index(client.get('/stats/season/advanced',{'year':year,'endWeek':last_reg}))
+            counts=counting_index(client.get('/stats/season',{'year':year,'endWeek':last_reg}))
+            rawlines=client.get('/lines',{'year':year,'seasonType':'postseason'})
+            lines={g['id']:g.get('lines',[]) for g in rawlines}
+            rows=[]
+            for game in post:
+                if game.get('homeClassification')!='fbs' or game.get('awayClassification')!='fbs':continue
+                try:rows.append(make_row(game,year,week,adv,counts,prior,pc,args.prior_weight,lines,args.providers,schedule))
+                except ValueError as e:issues.append({'game_id':game.get('id'),'season':year,'week':week,'reason':str(e)})
+            for r_ in rows: r_['season_type']='postseason'
             atomic_csv(out/'weekly'/f'{year}_w{week}.csv',rows)
             allrows.extend(rows)
             atomic_csv(out/'expanded_features.csv',allrows)

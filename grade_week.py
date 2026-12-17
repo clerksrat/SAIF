@@ -60,8 +60,9 @@ def fetch_finals(season, week):
     key = os.environ.get('CFBD_API_KEY', '').strip()
     if not key:
         raise SystemExit('CFBD_API_KEY not set (put it in .env next to this script).')
-    url = 'https://api.collegefootballdata.com/games?' + urlencode(
-        {'year': season, 'week': week, 'seasonType': 'regular'})
+    params = ({'year': season, 'seasonType': 'postseason'} if week >= 16 else
+              {'year': season, 'week': week, 'seasonType': 'regular'})   # week 16 = all bowls + CFP
+    url = 'https://api.collegefootballdata.com/games?' + urlencode(params)
     req = Request(url, headers={'Authorization': f'Bearer {key}', 'Accept': 'application/json'})
     for attempt in range(5):   # CFBD throws the odd 502; back off and retry
         try:
