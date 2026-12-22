@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12241c">
+  <meta name="description" content="SAIF's January 2027 college basketball shot-quality spread picks and prospective paper record.">
+  <title>College Basketball Picks | SAIF</title>
+  <link rel="icon" href="/icons/favicon-32.png">
+  <link rel="stylesheet" href="./picks.css">
+  <script type="module" src="./picks.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a href="/" class="brand">SAIF<span> / </span><span class="sport">College basketball</span></a>
+      <a class="other" href="/cbb">Existing CBB board <span aria-hidden="true">↗</span></a>
+    </header>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="label">January 2027 evaluation</p>
+      <h1 id="page-title">College basketball picks</h1>
+      <p class="intro-copy">A daily look at the frozen shot-quality spread model. Picks are tracked on paper, before tip, at real sportsbook prices. The model is under evaluation through January 31, 2027. It isn't a proven winner.</p>
+    </section>
+    <section class="section" aria-labelledby="slate-title">
+      <div class="section-top">
+        <div><p class="label">The slate</p><h2 id="slate-title">Today's picks</h2></div>
+        <p id="slate-date" class="date"></p>
+      </div>
+      <p id="slate-status" class="notice" role="status">Checking the picks feed…</p>
+      <noscript><p class="notice">Enable JavaScript to load the picks and January record.</p></noscript>
+      <ul id="picks" class="picks" hidden></ul>
+    </section>
+    <section class="section" aria-labelledby="record-title">
+      <div class="section-top">
+        <div><p class="label">Prospective results</p><h2 id="record-title">January record</h2></div>
+        <p id="record-date" class="date">Awaiting feed</p>
+      </div>
+      <dl class="stats">
+        <div><dt>Win–loss–push</dt><dd id="record-wlp">—</dd></div>
+        <div><dt>Net units</dt><dd id="record-units">—</dd></div>
+        <div><dt>Avg. closing-line value</dt><dd><span id="record-clv">—</span><small id="record-coverage">Two-book exact-spread closes only</small></dd></div>
+      </dl>
+      <details>
+        <summary>How the record is tracked</summary>
+        <p>One paper unit risked per original pick, graded at the listed odds. The record covers January slates only and includes settled picks only. Closing-line value subtracts the implied probability at entry from the average no-vig pre-tip probability at the same spread. The average includes only picks with a qualifying close from at least two books, and coverage is shown separately. It is unavailable when no close qualifies.</p>
+      </details>
+    </section>
+    <footer>Research and paper tracking only. No bets are placed on this site. If you bet, do so responsibly and only where legal.<br>Data sources: <a href="https://collegebasketballdata.com/terms">CollegeBasketballData.com</a> and <a href="https://the-odds-api.com/terms-and-conditions.html">The Odds API</a>.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "modelVersion": "shot-quality-ats-v1",
+  "slateDate": "2027-01-08",
+  "status": "PICKS",
+  "publishedAt": "2027-01-08T07:09:57-05:00",
+  "archiveAt": "2027-01-08T06:55:36-05:00",
+  "picks": [
+    {"away":"Example State","home":"Sample Tech","side":"Example State","line":3.5,"book":"DraftKings","price":-110,"tipAt":"2027-01-08T19:00:00-05:00"},
+    {"away":"Demo College","home":"Fixture University","side":"Fixture University","line":-2,"book":"FanDuel","price":105,"tipAt":"2027-01-08T21:00:00-05:00"}
+  ],
+  "record": {"throughDate":"2027-01-07","wins":8,"losses":6,"pushes":1,"units":1.464,"clv":{"covered":10,"meanPp":0.76}}
+}
