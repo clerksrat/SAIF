@@ -2005,3 +2005,12 @@ logged_utc,week,game_id,away_team,home_team,kickoff_utc,market_spread,market_tot
 2026-12-23T23:24:40Z,16,401874426,Houston,Oregon,2026-12-30 02:00:00+00:00,-3.5,57.5,Consensus (11 books)
 2026-12-23T23:24:40Z,16,401874342,BYU,Georgia,2027-01-01 21:00:00+00:00,-17.0,50.0,Consensus (11 books)
 2026-12-23T23:24:40Z,16,401874433,Memphis,Louisiana Tech,2027-01-02 20:30:00+00:00,8.5,56.0,Consensus (10 books)
+2026-12-24T14:03:27Z,16,401874413,UTSA,Air Force,2026-12-23 22:30:00+00:00,-9.0,52.5,Bovada
+2026-12-24T14:03:27Z,16,401874414,Liberty,New Mexico,2026-12-24 02:00:00+00:00,2.0,45.5,Bovada
+2026-12-24T14:03:27Z,16,401874415,Wyoming,Tulane,2026-12-24 19:30:00+00:00,1.0,46.0,Consensus (11 books)
+2026-12-24T14:03:27Z,16,401874418,James Madison,Pittsburgh,2026-12-26 19:00:00+00:00,4.5,51.0,Consensus (11 books)
+2026-12-24T14:03:27Z,16,401874419,Illinois,North Carolina,2026-12-26 20:30:00+00:00,-6.5,47.0,Consensus (11 books)
+2026-12-24T14:03:27Z,16,401874420,Marshall,Central Michigan,2026-12-26 22:30:00+00:00,3.5,46.0,Consensus (11 books)
+2026-12-24T14:03:27Z,16,401874422,Minnesota,UCF,2026-12-27 00:30:00+00:00,-3.5,41.5,Consensus (11 books)
+2026-12-24T14:03:27Z,16,401915453,Duke,Arizona,2026-12-28 22:00:00+00:00,-5.5,51.0,Consensus (11 books)
+2026-12-24T14:03:27Z,16,401923399,Ohio,North Dakota State,2027-01-02 21:30:00+00:00,-10.0,44.5,Consensus (9 books)
