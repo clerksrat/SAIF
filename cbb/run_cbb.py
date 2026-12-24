@@ -148,12 +148,17 @@ def attach_entry_lines(today_games, odds, cb):
         if hit and np.isnan(total) and not np.isnan(hit[0]['total']):
             total = hit[0]['total']
         rows.append({'entry_spread': spread, 'entry_total': total, 'entry_src': src})
-    return pd.concat([today_games.reset_index(drop=True), pd.DataFrame(rows)], axis=1)
+    # explicit columns so an empty slate (e.g. Christmas Eve) still has them
+    return pd.concat([today_games.reset_index(drop=True),
+                      pd.DataFrame(rows, columns=['entry_spread', 'entry_total', 'entry_src'])], axis=1)
 
 
 def log_entries(board, now):
     cols = ['date', 'logged_utc', 'game_id', 'tip_utc', 'home', 'away', 'neutral', 'model_margin',
             'model_total', 'entry_spread', 'entry_total', 'entry_src', 'side_edge', 'total_edge']
+    if not len(board) or 'entry_spread' not in board:
+        print('[entries] no games on today\'s board -- nothing to log')
+        return
     b = board[board.entry_spread.notna() & (board.tip > now) & (board.status != 'final')].copy()
     b['logged_utc'] = now.isoformat(timespec='seconds')
     b['tip_utc'] = b.tip.dt.strftime('%Y-%m-%dT%H:%MZ')
