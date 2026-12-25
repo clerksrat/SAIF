@@ -190,7 +190,7 @@ h2 small{font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:400;c
   <ol class="plays-list" id="bplaysList"></ol>
 </section>
 <details class="about"><summary>About the models, data &amp; caveats</summary>
-<p class="note"><b>Availability snapshot: Dec 25, 2026 · 11:17 AM ET.</b> Open "Injuries &amp; availability" on each game for player reports. This is a saved snapshot, not live data; no injury adjustments have been applied to either model.</p>
+<p class="note"><b>Availability snapshot: Dec 25, 2026 · 6:02 PM ET.</b> Open "Injuries &amp; availability" on each game for player reports. This is a saved snapshot, not live data; no injury adjustments have been applied to either model.</p>
 <p><b>Alpha &middot; football_adjusted_no_margin_10</b> &mdash; frozen ridge-10 fit, 2022&ndash;2024. Exact reproduction of the live model; coefficients loaded from the saved fitted_model.json, not re-estimated.</p>
 <p><b>Beta &middot; Alpha + signed tier_gap (strict P4/G5)</b> &mdash; joint refit, ridge-10, same 2022&ndash;2024 window. tier_gap = +1 home P4/away G5, &minus;1 home G5/away P4, 0 otherwise.</p>
 <p>Both models predict home scoring margin from football data alone, with no market inputs. The market spread enters only afterward, to measure the difference. Opponent-adjusted ratings refit on all completed 2026 FBS-vs-FBS games through Week 15. Only 4 of this week&rsquo;s games carry a nonzero tier_gap (flagged on the card) &mdash; everywhere else Alpha and Beta differ only by ordinary refit noise.</p>
@@ -202,7 +202,7 @@ h2 small{font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:400;c
 </details>
 
 <p class="legend"><b>Line</b> = current market spread, favorite shown with &minus;. <b>SAIF</b> = the pick of record at the locked entry number (solid = shrunk edge 1.5+, outline = 1.0&ndash;1.5). Shrunk edges under 1.0 show as <b>No play</b>. <b>Gamma</b> (newer model trained on 2016&ndash;2025 CFBD data) and <b>Beta</b> are shadow models: shown and tracked, never a play.</p>
-<p class="legend linesnote"><b>Lines</b> as of Fri Dec 25, 11:17 AM ET &mdash; consensus across US sportsbooks for 24 of 44 games (The Odds API), CollegeFootballData for the rest. Lines move; check your book before betting.</p>
+<p class="legend linesnote"><b>Lines</b> as of Fri Dec 25, 6:02 PM ET &mdash; consensus across US sportsbooks for 24 of 44 games (The Odds API), CollegeFootballData for the rest. Lines move; check your book before betting.</p>
 <p id="preview" class="legend">All 44 games with a posted market spread are listed below. Filters need JavaScript.</p>
 
 <div class="filters" id="filters">
