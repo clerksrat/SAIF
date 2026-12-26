@@ -10,6 +10,13 @@ Exact rules (each failure names its gate):
                 at least STALE_MIN_GAMES are not 'final' AND they are more than STALE_MAX_SHARE of that window.
                 Catches a games file that stopped updating (e.g. yesterday's games still 'scheduled'). D1-vs-non-D1
                 games are excluded: CBBD sometimes never finalizes them (4 such stragglers this season).
+                Long freeze: also fail if RECENT_MIN_STUCK or more D1-vs-D1 games that tipped between 6h and
+                RECENT_DAYS days ago are still not final -- no 72h window, so a file frozen for days cannot pass
+                once the window goes empty. (This season had 0 D1-vs-D1 games stuck as 'scheduled'.) A real
+                holiday break passes: its last games are final.
+                Both G2 rules skip games stored at exactly midnight ET: CBBD's placeholder for an unannounced tip
+                time (mostly tournament slots, some later deleted). Counting them caused false alarms on 8 of
+                39 replayed daily snapshots (Nov 21-29).
   G3 COUNT      Cross-source game count. D1-vs-D1 Odds API events tipping on the board date (ET):
                 fail if that count >= COUNT_MIN_EVENTS and the board has fewer than COUNT_MIN_SHARE of it.
                 Price coverage: fail if the board has >= PRICE_MIN_BOARD games and fewer than
@@ -32,6 +39,7 @@ import pandas as pd
 
 ET = ZoneInfo('America/New_York')
 STALE_MIN_GAMES, STALE_MAX_SHARE = 2, 0.05
+RECENT_MIN_STUCK, RECENT_DAYS = 3, 14
 COUNT_MIN_EVENTS, COUNT_MIN_SHARE = 3, 0.80
 PRICE_MIN_BOARD, PRICE_MIN_SHARE = 5, 0.50
 REQUIRED = ['game_id', 'home', 'away', 'tip', 'status', 'model_margin', 'model_total']
@@ -68,16 +76,28 @@ def check(today, now, games, board, odds_raw, matcher, pull_ok, logs=None):
         notes.append('G1 PULL: pull skipped (--skip-pull); freshness checked by G2 only.')
 
     # G2 STALE
-    tip = pd.to_datetime(games.startDate, utc=True)
-    win = games[(tip >= now - pd.Timedelta(hours=72)) & (tip <= now - pd.Timedelta(hours=6))
+    tip = pd.to_datetime(games.startDate, utc=True, format='ISO8601')
+    loc = tip.dt.tz_convert(ET)
+    timed = ~((loc.dt.hour == 0) & (loc.dt.minute == 0))        # midnight ET = TBA placeholder, excluded from G2
+    win = games[timed & (tip >= now - pd.Timedelta(hours=72)) & (tip <= now - pd.Timedelta(hours=6))
                 & ~games.status.isin(['postponed', 'cancelled'])
                 & games.homeConference.notna() & games.awayConference.notna()]
     not_final = win[win.status != 'final']
     counts['stale_window_games'], counts['stale_not_final'] = len(win), len(not_final)
     if len(not_final) >= STALE_MIN_GAMES and len(not_final) > STALE_MAX_SHARE * len(win):
-        days = sorted({str(_et_date(t)) for t in pd.to_datetime(not_final.startDate, utc=True)})
+        days = sorted({str(_et_date(t)) for t in pd.to_datetime(not_final.startDate, utc=True, format='ISO8601')})
         fail.append(f'G2 STALE: {len(not_final)} of {len(win)} games that tipped 6-72h ago are not final '
                     f'(dates {", ".join(days)}) -- the games file is not updating.')
+
+    lw = games[timed & (tip >= now - pd.Timedelta(days=RECENT_DAYS)) & (tip <= now - pd.Timedelta(hours=6))
+               & ~games.status.isin(['postponed', 'cancelled'])
+               & games.homeConference.notna() & games.awayConference.notna()]
+    stuck = lw[lw.status != 'final']
+    counts['stuck_14d'] = len(stuck)
+    if len(stuck) >= RECENT_MIN_STUCK and not any(f.startswith('G2') for f in fail):
+        days = sorted({str(_et_date(t)) for t in pd.to_datetime(stuck.startDate, utc=True, format='ISO8601')})
+        fail.append(f'G2 STALE: {len(stuck)} D1 games from the last {RECENT_DAYS} days are still not final '
+                    f'(dates {", ".join(days)}) -- results stopped updating; ratings would be stale.')
 
     # Odds events on the board date, mapped
     d1 = d1_teams(games)

@@ -187,3 +187,74 @@ def test_live_example_committed_games_file_is_stale():
 def test_alias_fixes(raw, cbbd):
     g = pd.read_csv(ROOT / 'cbb' / 'data' / 'games_2027.csv.gz')
     assert Matcher(sorted(set(g.homeTeam) | set(g.awayTeam))).team(raw) == cbbd
+
+
+# ---- long freeze (follow-up, Dec 26): the 72h window goes empty after 3 days; G2 must still fail ----
+def _frozen_case(day, with_board, holiday=False):
+    g = pd.read_csv(ROOT / 'cbb' / 'data' / 'games_2027.csv.gz')
+    d = pd.to_datetime(g.startDate, utc=True, format='ISO8601').dt.tz_convert('America/New_York').dt.date.astype(str)
+    if not (d.eq('2026-12-23') & g.status.eq('scheduled')).sum() >= 3:
+        pytest.skip('games file has been refreshed since the Dec 23 commit')
+    if holiday:                                   # a REAL break: everything through Dec 23 final, nothing until the board date
+        g.loc[g.status == 'scheduled', 'status'] = 'final'
+    d1 = g[g.homeConference.notna() & g.awayConference.notna()]
+    pairs = list(zip(d1.homeTeam.iloc[:20], d1.awayTeam.iloc[:20]))
+    tip = f'{day}T23:00:00Z'
+    fut = pd.DataFrame([{'id': 900000 + i, 'startDate': tip, 'status': 'scheduled', 'homeTeam': h, 'awayTeam': a,
+                         'homeConference': 'X', 'awayConference': 'Y'} for i, (h, a) in enumerate(pairs)])
+    board = pd.DataFrame()
+    if with_board:
+        g = pd.concat([g, fut], ignore_index=True)
+        board = fut.rename(columns={'id': 'game_id', 'homeTeam': 'home', 'awayTeam': 'away'}).assign(
+            tip=pd.to_datetime(tip, utc=True), model_margin=2.0, model_total=145.0, entry_spread=-2.5, entry_total=144.5,
+            entry_src='Odds API (3 books)')
+    ev = [{'home_team': h, 'away_team': a, 'commence_time': tip} for h, a in pairs]
+    now = datetime.fromisoformat(f'{day}T15:15:00+00:00')
+    return gates.check(date.fromisoformat(day), now, g, board, ev, Matcher(sorted(set(g.homeTeam) | set(g.awayTeam))), True)
+
+
+@pytest.mark.parametrize('day', ['2026-12-28', '2026-12-29'])
+@pytest.mark.parametrize('with_board', [False, True])
+def test_file_frozen_at_dec23_fails_on_dec28_and_dec29(day, with_board):
+    r = _frozen_case(day, with_board)
+    assert r['status'] == gates.RUN_FAILURE
+    assert any(f.startswith('G2 STALE') for f in r['failures']), r['failures']
+
+
+@pytest.mark.parametrize('day', ['2026-12-28', '2026-12-29'])
+def test_real_holiday_break_passes(day):
+    r = _frozen_case(day, True, holiday=True)
+    assert r['status'] == gates.RUN_OK, r['failures']
+
+
+def test_midnight_et_placeholders_are_not_counted_as_stale():
+    g = games_frame(PAIRS)
+    tba = pd.DataFrame([{'id': 80 + i, 'startDate': '2027-01-08T05:00:00.000Z', 'status': 'scheduled', 'homeTeam': 'Baylor',
+                         'awayTeam': 'Arizona', 'homeConference': 'X', 'awayConference': 'Y'} for i in range(5)])
+    g = pd.concat([g, tba], ignore_index=True)    # midnight ET = unannounced tip time, not a game that already tipped
+    assert run(g, board_frame(g), odds(PAIRS))['status'] == gates.RUN_OK
+
+
+def test_mixed_timestamp_formats_do_not_crash():
+    g = games_frame(PAIRS)
+    g.loc[0, 'startDate'] = '2027-01-07T00:00:00.000Z'      # CBBD style next to plain ISO
+    assert run(g, board_frame(g), odds(PAIRS))['status'] == gates.RUN_OK
+
+
+def test_no_g2_false_alarm_in_any_committed_daily_snapshot():
+    """Replay G2 against every committed games_2027 snapshot (each was a healthy run): no false alarms."""
+    import io
+    import subprocess
+    log = subprocess.run(['git', 'log', '--format=%H %cI', '--', 'cbb/data/games_2027.csv.gz'], cwd=ROOT,
+                         capture_output=True, text=True)
+    lines = [l for l in log.stdout.splitlines() if l]
+    if log.returncode or len(lines) < 10:
+        pytest.skip('git history not available')
+    for line in lines:
+        h, t = line.split()
+        now = pd.Timestamp(t).tz_convert('UTC')
+        raw = subprocess.run(['git', 'show', f'{h}:cbb/data/games_2027.csv.gz'], cwd=ROOT, capture_output=True).stdout
+        g = pd.read_csv(io.BytesIO(raw), compression='gzip')
+        r = gates.check(now.tz_convert('America/New_York').date(), now.to_pydatetime(), g, pd.DataFrame(), [],
+                        Matcher(sorted(set(g.homeTeam) | set(g.awayTeam))), True)
+        assert not [f for f in r['failures'] if f.startswith('G2')], (t, r['failures'])
