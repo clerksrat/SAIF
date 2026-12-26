@@ -113,7 +113,7 @@ def pull_window(endpoint, season, start, end):
 
 
 def pull_season(endpoint, season, today):
-    start, last = date(season - 1, 11, 1), min(date(season, 4, 15), today + timedelta(days=2))
+    start, last = date(season - 1, 11, 1), min(date(season, 4, 15), today + timedelta(days=3))
     rows = []
     while start < last:
         end = min(start + timedelta(days=WINDOW_DAYS), last)
