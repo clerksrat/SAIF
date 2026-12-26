@@ -51,6 +51,11 @@ ALIASES = {
     'southern mississippi': 'Southern Miss', 'cal baptist': 'California Baptist', 'wisc green bay': 'Green Bay',
     'wisconsin green bay': 'Green Bay', 'wisc milwaukee': 'Milwaukee', 'wisconsin milwaukee': 'Milwaukee',
     'tex a m commerce': 'East Texas A&M', 'texas a m commerce': 'East Texas A&M',
+    # D1 names found unmapped by cbb/audit_unmapped.py (2026-12-26). 'american eagles' keeps the mascot on purpose:
+    # a bare 'american' prefix would also catch "American Int'l" (Division II) and map it to American University.
+    'american eagles': 'American University', 'boston univ': 'Boston University',
+    'miss valley st': 'Mississippi Valley State', 'mississippi valley st': 'Mississippi Valley State',
+    'tenn martin': 'UT Martin', 'prairie view': 'Prairie View A&M', 'n colorado': 'Northern Colorado',
 }
 
 
