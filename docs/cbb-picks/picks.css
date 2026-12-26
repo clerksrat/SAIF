@@ -1,0 +1,39 @@
+:root{color-scheme:dark;--bg:#12241c;--panel:#192f24;--ink:#f7f3e7;--muted:#bbcbbf;--gold:#e9ca78;--line:#3f584a;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--serif:Georgia,Cambria,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{width:min(100% - 3rem,60rem);margin:auto}
+a{color:var(--gold);text-underline-offset:.25em}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.masthead,.section-top{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.masthead{padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.brand{color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.08em}
+.brand span{color:var(--gold)}
+.brand .sport{color:var(--muted);font-size:.8rem;font-weight:650;letter-spacing:.02em}
+.other{font-size:.85rem}
+.intro{padding:3rem 0 2.5rem}
+.label{margin:0;color:var(--gold);font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.12em}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.13;margin:.3rem 0 .55rem}
+h1{font-size:clamp(2.55rem,6vw,4.25rem);letter-spacing:-.045em}
+h2{font-size:clamp(1.8rem,4vw,2.3rem);letter-spacing:-.025em}
+.intro-copy{margin:.8rem 0 0;color:var(--muted);max-width:42rem}
+.section{padding:1.65rem 0;border-top:1px solid var(--line)}
+.date,.notice{color:var(--muted);font-size:.875rem;margin:.4rem 0 .65rem}
+.notice{border-left:2px solid var(--gold);padding-left:.75rem}
+.picks{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem}
+.pick{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(7.25rem,.55fr);align-items:center;gap:.75rem;background:var(--panel);border:1px solid var(--line);border-radius:.55rem;padding:.85rem 1rem}
+.pick p{margin:0;overflow-wrap:anywhere}
+.pick .matchup{font-weight:650}
+.pick .side,.pick .price{color:var(--gold);font-weight:700}
+.pick .price,dd{font-variant-numeric:tabular-nums}
+.pick time,.pick .book{font-size:.82rem;color:var(--muted)}
+.pick .ticket{text-align:right}
+.stats{margin:1rem 0;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:.55rem}
+.stats div{border:1px solid var(--line);border-radius:.55rem;background:var(--panel);padding:.85rem 1rem;min-width:0}
+dt,.stats small,details,footer{color:var(--muted);font-size:.85rem}
+dd{margin:.25rem 0 0;font-family:var(--mono);font-size:clamp(1.13rem,4vw,1.5rem);font-weight:600;overflow-wrap:anywhere}
+.stats small{display:block;margin:.2rem 0 0;font-family:system-ui,sans-serif;font-weight:400}
+summary{cursor:pointer;min-height:2.75rem;display:list-item;padding:.55rem 0;color:var(--gold)}
+details p{max-width:44rem;margin:.05rem 0 .75rem}
+footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
+@media(max-width:36rem){main{width:calc(100% - 2rem)}.masthead{padding:1rem 0}.intro{padding:2rem 0 1.5rem}.section{padding:1.25rem 0}.pick{grid-template-columns:minmax(0,1fr) auto;gap:.4rem .7rem}.pick .game{grid-column:1/-1}.pick .ticket{text-align:right}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:last-child{grid-column:1/-1}}
