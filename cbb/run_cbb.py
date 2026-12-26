@@ -56,6 +56,7 @@ def pull_cbbd():
     print('\n'.join(f'[cbbd] {l}' for l in lines) or r.stdout[-500:])
     if r.returncode:
         print(f'[cbbd] FAILED -- building from data on disk\n{r.stderr[-800:]}')
+    return r.returncode == 0
 
 
 def project(today):
@@ -72,7 +73,12 @@ def project(today):
     return pred[pred.date == today].copy(), g
 
 
+ODDS_RAW = None   # raw Odds API events from the last odds_lines() call (None = feed unavailable); read by the gates
+
+
 def odds_lines(teams, today):
+    global ODDS_RAW
+    ODDS_RAW = None
     key = os.environ.get('ODDS_API_KEY', '').strip()
     if not key:
         print('[odds] ODDS_API_KEY not set -- CBBD lines only')
@@ -87,6 +93,7 @@ def odds_lines(teams, today):
     raw = ROOT / 'cbb_data' / 'odds'
     raw.mkdir(parents=True, exist_ok=True)
     (raw / f'{datetime.now(timezone.utc):%Y-%m-%dT%H%MZ}.json').write_text(json.dumps(games))
+    ODDS_RAW = games
     save_credits(headers, 'cbb morning board')
     h = {k.lower(): v for k, v in headers.items()}
     print(f"[odds] {len(games)} NCAAB games | credits remaining {h.get('x-requests-remaining')} "
@@ -241,7 +248,7 @@ def grade(games, cb, teams=None):
 
 
 def publish():
-    subprocess.run(['git', 'add', 'docs/cbb.html', 'cbb/state', f'cbb/data'], cwd=ROOT, check=True)
+    subprocess.run(['git', 'add', 'docs/cbb.html', 'cbb/state', 'cbb/data', 'cbb/reports'], cwd=ROOT, check=True)
     if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=ROOT).returncode == 0:
         print('No changes to publish.')
         return
@@ -264,8 +271,7 @@ def main():
     print(f'=== CBB dry run {now.astimezone(ET):%a %Y-%m-%d %H:%M %Z} | board date {today} ===')
     if a.push:
         subprocess.run([str(ROOT / 'publish.sh'), 'sync'], cwd=ROOT, check=False)
-    if not a.skip_pull:
-        pull_cbbd()
+    pull_ok = None if a.skip_pull else pull_cbbd()
     todays, games = project(today)
     cb = cbbd_lines()
     teams = sorted(set(games.homeTeam) | set(games.awayTeam))
@@ -274,17 +280,28 @@ def main():
     n_odds = int(board.entry_src.str.startswith('Odds').sum()) if len(board) else 0
     print(f'[board] {len(board)} D1 games today | entry line from Odds API {n_odds}, CBBD '
           f'{int((board.entry_src == "CBBD").sum()) if len(board) else 0}, none {int((board.entry_src == "").sum()) if len(board) else 0}')
-    log_entries(board, now)
-    try:                                   # frozen v1 shadow test -- additive; never blocks the live board
-        import shadow
-        shadow.log_shadow(today, now)
-    except Exception as e:  # noqa: BLE001
-        print(f'[shadow v1] skipped: {type(e).__name__}: {e}')
-    try:                                   # paper-only candidate adjustments (cbb/candidates.py); never blocks the board
-        import candidates
-        candidates.log(board, now, SEASON)
-    except Exception as e:  # noqa: BLE001
-        print(f'[candidates] skipped: {type(e).__name__}: {e}')
+    # Hard-stop data gates (cbb/gates.py): checked BEFORE anything is logged.
+    import gates
+    logs = {n: pd.read_csv(f, usecols=['game_id']) for n, f in (('entries log', ENTRIES), ('shadow log', HERE / 'state' / 'shadow_entries.csv'))
+            if f.exists()}
+    gate = gates.check(today, now, games, board, None if a.skip_odds else ODDS_RAW, Matcher(teams), pull_ok, logs)
+    print(gates.summary(gate))
+    if gate['status'] == gates.RUN_OK:
+        log_entries(board, now)
+        try:                               # frozen v1 shadow test -- additive; never blocks the live board
+            import shadow
+            shadow.log_shadow(today, now)
+        except Exception as e:  # noqa: BLE001
+            print(f'[shadow v1] skipped: {type(e).__name__}: {e}')
+        try:                               # paper-only candidate adjustments (cbb/candidates.py); never blocks the board
+            import candidates
+            candidates.log(board, now, SEASON)
+        except Exception as e:  # noqa: BLE001
+            print(f'[candidates] skipped: {type(e).__name__}: {e}')
+    elif gate['status'] == gates.NO_SLATE:
+        print('[gates] NO_SLATE: no D1 games today -- nothing logged (not a failure).')
+    else:
+        print('[gates] RUN_FAILURE: nothing logged today. Page and status will show the failure.')
     graded = grade(games, cb, teams)
     entries = pd.read_csv(ENTRIES) if ENTRIES.exists() else pd.DataFrame()
     if len(entries) and len(board):   # show the LOGGED entry line, not a later rerun's line
@@ -294,15 +311,22 @@ def main():
             board.loc[m, c] = board.loc[m, 'game_id'].map(logged[src])
     try:                                   # health status -> red banner on the page + cloud daily check
         import status
-        st = status.write(today, now, len(board), n_odds)
+        st = status.write(today, now, len(board), n_odds, gate=gate)
     except Exception as e:  # noqa: BLE001
         print(f'[status] failed: {type(e).__name__}: {e}')
         st = {'problems': [f'Health status could not be built ({type(e).__name__}).'], 'warnings': []}
     html = cbb_page.render(board, graded, entries, today, now, SIDE_PLAY, TOTAL_PLAY, st)
     (ROOT / 'docs' / 'cbb.html').write_text(html, encoding='utf-8')
     print(f'Wrote docs/cbb.html')
+    try:                                   # report-only scoreboard + per-team view (cbb/scoreboard.py); never a filter
+        import scoreboard
+        scoreboard.write()
+    except Exception as e:  # noqa: BLE001
+        print(f'[scoreboard] skipped: {type(e).__name__}: {e}')
     if a.push:
         publish()
+    if gate['status'] == gates.RUN_FAILURE:
+        raise SystemExit(2)          # loud in cron logs; the page and status.json were still published
 
 
 if __name__ == '__main__':

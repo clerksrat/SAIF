@@ -21,9 +21,15 @@ FLOOR = 150          # same floor as snapshot_cbb_close.CREDIT_FLOOR
 LOW = 300            # warn before the floor is hit
 
 
-def build(today, now, n_board=0, n_odds=0):
+def build(today, now, n_board=0, n_odds=0, gate=None):
     s = {'date': str(today), 'written_utc': now.isoformat(timespec='seconds'),
          'board_games': int(n_board), 'board_with_odds': int(n_odds), 'problems': [], 'warnings': []}
+    if gate is not None:                    # cbb/gates.py result: RUN_FAILURE reasons go first and turn the banner red
+        s['run_status'] = gate['status']
+        s['gate_counts'] = gate['counts']
+        s['problems'] += [f'RUN_FAILURE -- {f}' for f in gate['failures']]
+        if gate['status'] == 'NO_SLATE':
+            s['warnings'].append('No slate: no D1 games today (confirmed against the Odds API). Nothing was logged.')
     try:
         cr = json.loads(CREDITS.read_text())
         s['credits_remaining'], s['credits_checked_utc'] = int(cr['remaining']), cr.get('checked_utc')
@@ -38,7 +44,7 @@ def build(today, now, n_board=0, n_odds=0):
     elif c is not None and c < LOW:
         s['warnings'].append(f'Odds API credits low: {c} left; snapshots pause below {FLOOR}.')
 
-    if n_board and n_odds < 0.5 * n_board:
+    if n_board and n_odds < 0.5 * n_board and not (gate and gate['failures']):
         s['problems'].append(f'Morning prices missing: only {n_odds} of {n_board} games got an Odds API line today.')
 
     sh = HERE / 'state' / 'shadow_entries.csv'
@@ -65,8 +71,8 @@ def build(today, now, n_board=0, n_odds=0):
     return s
 
 
-def write(today, now, n_board=0, n_odds=0):
-    s = build(today, now, n_board, n_odds)
+def write(today, now, n_board=0, n_odds=0, gate=None):
+    s = build(today, now, n_board, n_odds, gate)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(s, indent=1) + '\n')
     for p in s['problems']:
