@@ -2034,3 +2034,17 @@ logged_utc,week,game_id,away_team,home_team,kickoff_utc,market_spread,market_tot
 2026-12-26T13:03:43Z,16,401874419,Illinois,North Carolina,2026-12-26 20:30:00+00:00,-7.5,47.0,Consensus (11 books)
 2026-12-26T13:03:43Z,16,401874420,Marshall,Central Michigan,2026-12-26 22:30:00+00:00,4.0,44.0,Consensus (11 books)
 2026-12-26T13:03:43Z,16,401874299,Miami,Utah,2026-12-31 00:30:00+00:00,1.0,59.0,Consensus (10 books)
+2026-12-27T22:03:11Z,16,401874417,Virginia,Northwestern,2026-12-26 17:00:00+00:00,1.0,46.5,Bovada
+2026-12-27T22:03:11Z,16,401874418,James Madison,Pittsburgh,2026-12-26 19:00:00+00:00,11.0,48.5,Bovada
+2026-12-27T22:03:11Z,16,401874419,Illinois,North Carolina,2026-12-26 20:30:00+00:00,-9.0,45.0,Bovada
+2026-12-27T22:03:11Z,16,401874420,Marshall,Central Michigan,2026-12-26 22:30:00+00:00,7.0,43.5,Bovada
+2026-12-27T22:03:11Z,16,401874422,Minnesota,UCF,2026-12-27 00:30:00+00:00,-3.5,42.0,Bovada
+2026-12-27T22:03:11Z,16,401874423,Army,Virginia Tech,2026-12-28 19:00:00+00:00,3.0,44.5,Consensus (11 books)
+2026-12-27T22:03:11Z,16,401915453,Duke,Arizona,2026-12-28 22:00:00+00:00,-9.5,50.5,Consensus (11 books)
+2026-12-27T22:03:11Z,16,401874424,East Carolina,South Carolina,2026-12-29 19:00:00+00:00,-14.5,47.0,Consensus (11 books)
+2026-12-27T22:03:11Z,16,401874425,Oklahoma State,Clemson,2026-12-29 22:30:00+00:00,-2.5,51.0,Consensus (11 books)
+2026-12-27T22:03:11Z,16,401874426,Houston,Oregon,2026-12-30 02:00:00+00:00,-3.5,60.0,Consensus (10 books)
+2026-12-27T22:03:11Z,16,401874428,Penn State,Kentucky,2026-12-30 20:00:00+00:00,-3.5,45.0,Consensus (11 books)
+2026-12-27T22:03:11Z,16,401874299,Miami,Utah,2026-12-31 00:30:00+00:00,1.0,59.5,Consensus (10 books)
+2026-12-27T22:03:11Z,16,401874396,SMU,UCLA,2026-12-31 19:00:00+00:00,-6.5,48.5,Consensus (11 books)
+2026-12-27T22:03:11Z,16,401874430,USC,Ole Miss,2026-12-31 20:45:00+00:00,1.5,64.0,Consensus (10 books)
