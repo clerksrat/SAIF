@@ -1,6 +1,6 @@
 # SAIF CBB scoreboard (report only, never a filter)
 
-Graded picks 2026-11-07 to 2026-12-22, frozen v1 shadow rules: best of FanDuel / DraftKings / BetRivers morning quote, side edge >= 3, total edge >= 4, graded at the logged price. Paper only.
+Graded picks 2026-11-07 to 2026-12-23, frozen v1 shadow rules: best of FanDuel / DraftKings / BetRivers morning quote, side edge >= 3, total edge >= 4, graded at the logged price. Paper only.
 
 **Sample labels:** NOISE = fewer than 20 decided picks (no verdict, e.g. 30% over 5 picks); SMALL = 20-99 (95% interval shown, still mostly noise); READ = 100+. Break-even at -110 is 52.4%. Pushes are shown, excluded from the hit rate. Shot-quality picks live in the paper-tracker Sheet and are not in this report.
 
@@ -11,20 +11,20 @@ Graded picks 2026-11-07 to 2026-12-22, frozen v1 shadow rules: best of FanDuel /
 
 | group | W-L-P | n | hit (95% CI) | units (ROI) | sample |
 |---|---|---|---|---|---|
-| A0 sides | 343-408-0 | n=751 | 45.7% (42-49%) | -101.16u (-13.5%) | READ |
-| A1 sides | 321-391-0 | n=712 | 45.1% (41-49%) | -104.20u (-14.6%) | READ |
+| A0 sides | 348-408-0 | n=756 | 46.0% (43-50%) | -96.68u (-12.8%) | READ |
+| A1 sides | 326-391-0 | n=717 | 45.5% (42-49%) | -99.72u (-13.9%) | READ |
 | C1 sides | 33-51-0 | n=84 | 39.3% (30-50%) | -22.34u (-26.6%) | SMALL |
 | A0 totals | 255-251-0 | n=506 | 50.4% (46-55%) | -21.32u (-4.2%) | READ |
-| A1 totals | 297-294-0 | n=591 | 50.3% (46-54%) | -26.34u (-4.5%) | READ |
-| C1 totals | 69-78-0 | n=147 | 46.9% (39-55%) | -15.92u (-10.8%) | READ |
+| A1 totals | 298-294-0 | n=592 | 50.3% (46-54%) | -25.39u (-4.3%) | READ |
+| C1 totals | 70-78-0 | n=148 | 47.3% (39-55%) | -14.97u (-10.1%) | READ |
 
 ### A0 sides by gap size (points between model and the book line)
 
 | group | W-L-P | n | hit (95% CI) | units (ROI) | sample |
 |---|---|---|---|---|---|
-| 3-4 | 123-138-0 | n=261 | 47.1% (41-53%) | -27.47u (-10.5%) | READ |
-| 4-6 | 135-179-0 | n=314 | 43.0% (38-49%) | -58.32u (-18.6%) | READ |
-| 6-9 | 69-74-0 | n=143 | 48.3% (40-56%) | -12.06u (-8.4%) | READ |
+| 3-4 | 126-138-0 | n=264 | 47.7% (42-54%) | -24.74u (-9.4%) | READ |
+| 4-6 | 136-179-0 | n=315 | 43.2% (38-49%) | -57.47u (-18.2%) | READ |
+| 6-9 | 70-74-0 | n=144 | 48.6% (41-57%) | -11.16u (-7.8%) | READ |
 | 9+ | 16-17-0 | n=33 | 48.5% (33-65%) | -3.31u (-10.0%) | SMALL |
 
 ### A0 sides by month
@@ -32,7 +32,7 @@ Graded picks 2026-11-07 to 2026-12-22, frozen v1 shadow rules: best of FanDuel /
 | group | W-L-P | n | hit (95% CI) | units (ROI) | sample |
 |---|---|---|---|---|---|
 | 2026-11 | 206-241-0 | n=447 | 46.1% (42-51%) | -56.57u (-12.7%) | READ |
-| 2026-12 | 137-167-0 | n=304 | 45.1% (40-51%) | -44.59u (-14.7%) | READ |
+| 2026-12 | 142-167-0 | n=309 | 46.0% (40-52%) | -40.11u (-13.0%) | READ |
 
 ### A0 totals by gap size (points between model and the book line)
 
@@ -60,10 +60,10 @@ Every pick involving the team. Split shows backing / fading. A side pick counts 
 | Xavier | 6-5-0 | 11 | 55% | NOISE | 0-0-0 / 6-5-0 |
 | Northern Iowa | 3-7-0 | 10 | 30% | NOISE | 3-7-0 / 0-0-0 |
 | Air Force | 4-5-0 | 9 | 44% | NOISE | 1-0-0 / 3-5-0 |
+| Georgetown | 7-2-0 | 9 | 78% | NOISE | 1-0-0 / 6-2-0 |
 | Iowa State | 3-6-0 | 9 | 33% | NOISE | 0-0-0 / 3-6-0 |
 | North Carolina Central | 3-6-0 | 9 | 33% | NOISE | 3-6-0 / 0-0-0 |
 | Temple | 2-7-0 | 9 | 22% | NOISE | 0-1-0 / 2-6-0 |
-| Georgetown | 6-2-0 | 8 | 75% | NOISE | 1-0-0 / 5-2-0 |
 | Holy Cross | 4-4-0 | 8 | 50% | NOISE | 4-3-0 / 0-1-0 |
 | Maryland | 5-3-0 | 8 | 62% | NOISE | 0-0-0 / 5-3-0 |
 | Missouri State | 3-5-0 | 8 | 38% | NOISE | 3-5-0 / 0-0-0 |
@@ -73,6 +73,7 @@ Every pick involving the team. Split shows backing / fading. A side pick counts 
 | Saint Mary's | 5-3-0 | 8 | 62% | NOISE | 5-3-0 / 0-0-0 |
 | Virginia Tech | 6-2-0 | 8 | 75% | NOISE | 0-0-0 / 6-2-0 |
 | West Florida | 4-4-0 | 8 | 50% | NOISE | 4-4-0 / 0-0-0 |
+| Arizona State | 4-3-0 | 7 | 57% | NOISE | 0-0-0 / 4-3-0 |
 | Auburn | 3-4-0 | 7 | 43% | NOISE | 0-1-0 / 3-3-0 |
 | Boston College | 4-3-0 | 7 | 57% | NOISE | 0-0-0 / 4-3-0 |
 | Bucknell | 4-3-0 | 7 | 57% | NOISE | 2-1-0 / 2-2-0 |
@@ -80,7 +81,6 @@ Every pick involving the team. Split shows backing / fading. A side pick counts 
 | Coppin State | 3-4-0 | 7 | 43% | NOISE | 3-3-0 / 0-1-0 |
 | Creighton | 2-5-0 | 7 | 29% | NOISE | 0-1-0 / 2-4-0 |
 | Dartmouth | 2-5-0 | 7 | 29% | NOISE | 1-3-0 / 1-2-0 |
-| DePaul | 1-6-0 | 7 | 14% | NOISE | 0-0-0 / 1-6-0 |
 
 355 of 355 teams have fewer than 20 decided picks: their percentages are noise.
 
