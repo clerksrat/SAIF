@@ -2054,3 +2054,8 @@ logged_utc,week,game_id,away_team,home_team,kickoff_utc,market_spread,market_tot
 2026-12-28T02:03:06Z,16,401874429,Florida,Nebraska,2026-12-31 17:00:00+00:00,2.5,47.0,Consensus (11 books)
 2026-12-28T02:03:06Z,16,401874430,USC,Ole Miss,2026-12-31 20:45:00+00:00,1.5,64.5,Consensus (10 books)
 2026-12-28T02:03:06Z,16,401874321,Texas,Wake Forest,2027-01-02 01:00:00+00:00,3.0,50.0,Consensus (11 books)
+2026-12-28T14:03:33Z,16,401874423,Army,Virginia Tech,2026-12-28 19:00:00+00:00,3.5,44.0,Consensus (11 books)
+2026-12-28T14:03:33Z,16,401915453,Duke,Arizona,2026-12-28 22:00:00+00:00,-10.0,50.5,Consensus (11 books)
+2026-12-28T14:03:33Z,16,401874427,Louisville,Auburn,2026-12-30 16:30:00+00:00,-8.5,49.5,Consensus (11 books)
+2026-12-28T14:03:33Z,16,401874430,USC,Ole Miss,2026-12-31 20:45:00+00:00,1.5,65.5,Consensus (10 books)
+2026-12-28T14:03:33Z,16,401874433,Memphis,Louisiana Tech,2027-01-02 20:30:00+00:00,9.5,56.0,Consensus (11 books)
