@@ -1,28 +1,30 @@
 {
- "date": "2026-12-27",
- "written_utc": "2026-12-27T15:15:01+00:00",
- "board_games": 0,
- "board_with_odds": 0,
- "problems": [],
- "warnings": [
-  "No slate: no D1 games today (confirmed against the Odds API). Nothing was logged."
+ "date": "2026-12-28",
+ "written_utc": "2026-12-28T15:15:01+00:00",
+ "board_games": 11,
+ "board_with_odds": 11,
+ "problems": [
+  "No closing-line snapshots since Dec 23."
  ],
- "run_status": "NO_SLATE",
+ "warnings": [],
+ "run_status": "OK",
  "gate_counts": {
-  "board_games": 0,
+  "board_games": 11,
   "stale_window_games": 0,
   "stale_not_final": 0,
   "stuck_14d": 0,
-  "odds_events_today": 0,
-  "odds_d1_events_today": 0
+  "odds_events_today": 11,
+  "odds_d1_events_today": 11,
+  "board_with_odds_line": 11,
+  "unmapped_d1": 0
  },
- "credits_remaining": 8047,
- "credits_checked_utc": "2026-12-27T15:15:16+00:00",
+ "credits_remaining": 8024,
+ "credits_checked_utc": "2026-12-28T15:15:14+00:00",
  "snapshots_paused": false,
- "shadow_rows_today": 0,
- "fd_quote_share": null,
- "dk_quote_share": null,
- "br_quote_share": null,
+ "shadow_rows_today": 11,
+ "fd_quote_share": 1.0,
+ "dk_quote_share": 1.0,
+ "br_quote_share": 1.0,
  "close_rows_yesterday": 0,
  "last_close_snapshot_utc": "2026-12-24T00:30:02+00:00"
 }
