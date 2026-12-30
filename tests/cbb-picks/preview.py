@@ -2,6 +2,9 @@
 Run from repository root with Playwright available: python tests/cbb-picks/preview.py [output dir].
 """
 import copy
+import csv
+import io
+import re
 from functools import partial
 import json
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -14,7 +17,9 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('/tmp/saif-picks-preview')
 OUT.mkdir(parents=True, exist_ok=True)
-FEED = 'https://raw.githubusercontent.com/clerksrat/SAIF/saif-picks-feed/shot-quality-v1.json'
+SYNTHETIC_ID = 'intentional_test_sheet_v1'
+FEED = re.compile(r'^https://docs\.google\.com/spreadsheets/d/' + SYNTHETIC_ID + r'/gviz/tq\?')
+CONFIG = (ROOT/'docs/cbb-picks/sheet-feed.mjs').read_text()
 BASE_FIXTURE = json.loads(Path(__file__).with_name('synthetic-slate.json').read_text())
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=ROOT/'docs'))
 thread = Thread(target=server.serve_forever, daemon=True)
@@ -46,7 +51,14 @@ with sync_playwright() as p:
         served = []
         def fulfill(r):
             served.append(True)
-            r.fulfill(json=feed,headers={'access-control-allow-origin':'*'})
+            csv_text = io.StringIO()
+            csv.writer(csv_text, quoting=csv.QUOTE_ALL).writerow([json.dumps(feed, ensure_ascii=False)])
+            assert 'sheet=Feed&range=A1&headers=0&tqx=out%3Acsv' in r.request.url
+            r.fulfill(body=csv_text.getvalue(), content_type='text/csv; charset=utf-8',
+                      headers={'access-control-allow-origin':'*'})
+        page.route(re.compile(r'/cbb-picks/sheet-feed\.mjs$'),
+                   lambda r: r.fulfill(body=re.sub(r"FEED_SHEET_ID = '[^']*'", f"FEED_SHEET_ID = '{SYNTHETIC_ID}'", CONFIG),
+                                       content_type='text/javascript; charset=utf-8'))
         page.route(FEED,fulfill)
         page.goto(origin+'/cbb-picks/', wait_until='networkidle')
         assert states[label] in page.locator('#slate-status').inner_text(), label

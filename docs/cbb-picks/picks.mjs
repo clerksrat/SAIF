@@ -1,4 +1,6 @@
-const FEED = 'https://raw.githubusercontent.com/clerksrat/SAIF/saif-picks-feed/shot-quality-v1.json';
+import {decodeSheetFeed, FEED_SHEET_ID, sheetFeedUrl} from './sheet-feed.mjs';
+
+const FEED = sheetFeedUrl(FEED_SHEET_ID);
 const START = '2027-01-01';
 const END = '2027-01-31';
 const CLOSEOUT = '2027-02-01';
@@ -8,6 +10,7 @@ const BOOKS = new Set(['DraftKings', 'FanDuel', 'BetRivers']);
 const STATUSES = new Set(['PICKS', 'PASS', 'NO_SLATE', 'RUN_FAILURE', 'EVALUATION_CLOSED']);
 const usDate = new Intl.DateTimeFormat('en-US', {timeZone: ZONE, year:'numeric', month:'2-digit', day:'2-digit'});
 const usClock = new Intl.DateTimeFormat('en-GB', {timeZone: ZONE, hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+const archiveClock = new Intl.DateTimeFormat('en-GB', {timeZone: ZONE, hour:'2-digit', minute:'2-digit', second:'2-digit', fractionalSecondDigits:3, hourCycle:'h23'});
 const captionDate = new Intl.DateTimeFormat('en-US', {timeZone:ZONE, month:'short', day:'numeric', year:'numeric'});
 const captionTime = new Intl.DateTimeFormat('en-US', {timeZone:ZONE, hour:'numeric', minute:'2-digit', second:'2-digit'});
 const tipTime = new Intl.DateTimeFormat('en-US', {timeZone:ZONE, hour:'numeric', minute:'2-digit', timeZoneName:'short'});
@@ -47,7 +50,7 @@ export function validate(data, now = new Date()) {
   if (status === 'EVALUATION_CLOSED' ? slateDate !== CLOSEOUT : slateDate > END) return false;
   if (!instant(publishedAt) || Date.parse(publishedAt) > Number(now) || etDate(new Date(publishedAt)) < slateDate) return false;
   if (status === 'PICKS' || status === 'PASS') {
-    if (etDate(new Date(publishedAt)) !== slateDate || !instant(archiveAt) || etDate(new Date(archiveAt)) !== slateDate || usClock.format(new Date(archiveAt)) >= '07:00' || Date.parse(archiveAt) > Date.parse(publishedAt)) return false;
+    if (etDate(new Date(publishedAt)) !== slateDate || !instant(archiveAt) || etDate(new Date(archiveAt)) !== slateDate || archiveClock.format(new Date(archiveAt)) > '07:00:00.000' || Date.parse(archiveAt) > Date.parse(publishedAt)) return false;
   } else if (archiveAt !== null) return false;
   if (!Array.isArray(picks) || (status === 'PICKS' ? picks.length === 0 || picks.length > 250 : picks.length !== 0)) return false;
   if (slateDate > END && picks.length !== 0) return false;
@@ -123,15 +126,13 @@ function setup() {
     const now = new Date();
     // Re-evaluate date before awaiting a network request, so overnight picks clear immediately.
     renderedDay = draw(last,now);
-    if (loading || etDate(now) < START) return;
+    if (loading || !FEED || etDate(now) < START) return;
     loading = true;
     lastRequest = Number(now);
     try {
       const response = await fetch(FEED,{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(8000)});
-      if (!response.ok) throw new Error('Feed unavailable');
-      const raw = await response.text();
-      if (raw.length > 200000) throw new Error('Feed too large');
-      const next = JSON.parse(raw);
+      if (!response.ok || !/^text\/csv(?:;|$)/iu.test(response.headers.get('content-type') || '')) throw new Error('Feed unavailable');
+      const next = decodeSheetFeed(await response.text());
       if (!validate(next)) throw new Error('Invalid feed');
       if (!last || Date.parse(next.publishedAt) >= Date.parse(last.publishedAt)) last = next;
     } catch {

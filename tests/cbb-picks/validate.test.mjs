@@ -27,7 +27,8 @@ for (const [name, edit] of [
   ['private field',f => f.privateSource = 'not allowed'],
   ['private ticket field',f => f.picks[0].sourceId = 'not allowed'],
   ['backfilled picks',f => f.publishedAt = '2027-01-09T07:00:00-05:00'],
-  ['late archive',f => f.archiveAt = '2027-01-08T07:00:00-05:00'],
+  ['late archive (1 millisecond)',f => f.archiveAt = '2027-01-08T07:00:00.001-05:00'],
+  ['late archive (1 second)',f => f.archiveAt = '2027-01-08T07:00:01-05:00'],
   ['bad date',f => f.record.throughDate = '2027-01-00'],
   ['post-tip publication',f => f.picks[0].tipAt = f.publishedAt],
   ['future publication',f => f.publishedAt = '2027-01-08T07:12:01-05:00'],
@@ -64,3 +65,14 @@ test('accepts the February grade-only closeout without reopening picks',() => {
   assert.equal(validate(f,check),true);
   assert.equal(slateState(f,check),'closed');
 });
+
+for (const archiveAt of ['2027-01-08T07:00:00-05:00','2027-01-08T12:00:00.000Z','2027-01-08T06:59:59.999-05:00']) {
+  test(`accepts verified archive ${archiveAt} as PICKS and PASS`,() => {
+    const f = clone();
+    f.archiveAt = archiveAt;
+    assert.equal(validate(f,now),true);
+    f.status = 'PASS';
+    f.picks = [];
+    assert.equal(validate(f,now),true);
+  });
+}
