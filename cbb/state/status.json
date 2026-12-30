@@ -1,30 +1,30 @@
 {
- "date": "2026-12-28",
- "written_utc": "2026-12-28T15:15:01+00:00",
- "board_games": 11,
- "board_with_odds": 11,
+ "date": "2026-12-30",
+ "written_utc": "2026-12-30T15:15:01+00:00",
+ "board_games": 43,
+ "board_with_odds": 43,
  "problems": [
   "No closing-line snapshots since Dec 23."
  ],
  "warnings": [],
  "run_status": "OK",
  "gate_counts": {
-  "board_games": 11,
-  "stale_window_games": 0,
+  "board_games": 43,
+  "stale_window_games": 66,
   "stale_not_final": 0,
   "stuck_14d": 0,
-  "odds_events_today": 11,
-  "odds_d1_events_today": 11,
-  "board_with_odds_line": 11,
+  "odds_events_today": 43,
+  "odds_d1_events_today": 43,
+  "board_with_odds_line": 43,
   "unmapped_d1": 0
  },
- "credits_remaining": 8024,
- "credits_checked_utc": "2026-12-28T15:15:14+00:00",
+ "credits_remaining": 7999,
+ "credits_checked_utc": "2026-12-30T15:15:13+00:00",
  "snapshots_paused": false,
- "shadow_rows_today": 11,
+ "shadow_rows_today": 43,
  "fd_quote_share": 1.0,
  "dk_quote_share": 1.0,
- "br_quote_share": 1.0,
+ "br_quote_share": 0.98,
  "close_rows_yesterday": 0,
  "last_close_snapshot_utc": "2026-12-24T00:30:02+00:00"
 }
