@@ -1,0 +1,26 @@
+# January 2027 shot-quality ATS page
+
+The standalone static route is `/cbb-picks/` in Netlify's `docs` publish directory. It links back to `/cbb`, and makes no changes to the old board, model, service worker, Pi, or private ledger. Nothing in `tests/` is deployed by that configuration. The preview fixture is invented.
+
+## Feed v1
+
+`FEED_SHEET_ID` in `docs/cbb-picks/sheet-feed.mjs` points at the separate snapshot spreadsheet (owner approved viewer-only link access on Dec 30, 2026). Never use the private ledger ID, a range view of it, or a link copied from unverified content. The standalone feed spreadsheet has one tab, `Feed`, with one text value at `A1`. It must contain only the public picks and record described here. It must not use formulas, imported ranges, linked sheets, or private notes. Use viewer-only link access only after explicit approval; publication through "Publish to web" is not required. Readers use a credential-free GViz CSV request to the pinned tab and cell; no callbacks or JSONP.
+
+Each write atomically replaces the single `Feed!A1` cell with compact JSON text via one native Sheets values update with `RAW`, and an exact destination and account. Refuse anything longer than 48,000 JavaScript UTF-16 code units before writing. Before enabling automatic publication, pin and read back the destination ID, owner, tab/cell, and sharing mode independently. Compare authenticated write/read-back and anonymous CSV-decoded JSON to the exact outbound payload; confirm both date and freshness from a signed-out browser. A successful authenticated write alone does not establish that the site shows it.
+
+Construct a fresh object from an explicit field allowlist; validate it before any write, and reject unpublished slates rather than backfill them. The JSON shape is represented by `synthetic-slate.json` and enforced by `validate()` in the browser; the browser check is not a substitute for verifying output before publication. Never send source IDs, keys, private URLs, archive payloads, headers, unrelated notes, mirror tickets, or totals to the publisher. Only synthetic fixtures may enter any link-viewable rehearsal Sheet. No real December content may be published.
+
+- `schemaVersion`: `1`. `modelVersion`: `shot-quality-ats-v1`.
+- `slateDate`: ET date (`YYYY-MM-DD`). `publishedAt`: actual publication timestamp, in ISO 8601 with an offset or `Z`. `archiveAt`: verified quote snapshot timestamp at or before 7:00:00 AM ET, required for `PICKS` and `PASS`, null for other states. Pre-tip publication must be verified, not inferred from earlier private entry logging.
+- `status`: `PICKS` (one or more validated originals), `PASS` (valid archive and no qualifiers), `NO_SLATE` (schedule positively confirms no games), `RUN_FAILURE` (input/run/write verification failure; if even the marker cannot be written, old slates expire automatically), proposed `EVALUATION_CLOSED` (Feb 1 grade-only closeout).
+- `picks`: array, empty outside `PICKS`. `away` and `home` are game team names; `side` equals the selected team label; `line` is the signed spread from that team's perspective; `book` is `DraftKings`, `FanDuel`, or `BetRivers`; `price` is signed American odds; `tipAt` is the scheduled tip timestamp including offset or `Z`.
+- `record`: January originals only, W/L/P and net units at entry price, no mirrors. `throughDate` is the latest verified graded January slate date, null if none. `clv.covered` is the count of settled originals with two independent exact-spread non-offer reference books in the same eligible 5–60 minute pre-tip snapshot. `clv.meanPp` is the mean stored `price_CLV_pp` across those picks, null when coverage is zero. Positive values mean the entry was better than the two-reference no-vig close. Use February only to finish grading January, not to extend the trial.
+
+Do not assume the private entry cutoff guarantees public availability: measure the delay between native write, anonymous read-back, and page render. A stale payload can supply only its clearly dated running record, never current picks. Record pre-tip publication as verified only when the anonymous path has returned the intended snapshot before the earliest scheduled tip.
+
+## Checks
+
+1. `node --test tests/cbb-picks/*.test.mjs`
+2. `python tests/cbb-picks/preview.py` with Playwright and Chrome/Chromium installed. It serves `docs` locally, advances the clock, and intercepts the expected Google CSV request with a synthetic fixture. The preview does not need live data or credentials.
+3. Dec 30–31 isolated rehearsal: verify freeze < matching archive at or before 7:00:00 AM ET, with read-back by the entry cutoff, reconcile public-safe export against sealed entries, exercise live pick and failed/missing feed states, and verify browser output. Test yesterday's record and no stale picks after rollover. Do not use a public Dec feed to test real picks.
+4. Before Jan 1 production launch: confirm the preview did not touch the old board; confirm the target repository, branch, and deployment trigger; daily payload changes go only to the Sheet and do not change Git or trigger website deploys; verify runner permission, exact outbound schema, read-back, and no secrets or December slates. No bets are placed by this system.
