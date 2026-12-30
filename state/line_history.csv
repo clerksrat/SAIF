@@ -2075,3 +2075,10 @@ logged_utc,week,game_id,away_team,home_team,kickoff_utc,market_spread,market_tot
 2026-12-30T14:03:22Z,16,401874432,Oklahoma,Wisconsin,2027-01-02 17:00:00+00:00,2.5,38.5,Consensus (11 books)
 2026-12-30T14:03:22Z,16,401874433,Memphis,Louisiana Tech,2027-01-02 20:30:00+00:00,10.5,55.5,Consensus (11 books)
 2026-12-30T14:03:22Z,16,401874395,Iowa State,LSU,2027-01-03 00:30:00+00:00,-6.5,52.5,Consensus (11 books)
+2026-12-30T23:03:02Z,16,401874427,Louisville,Auburn,2026-12-30 16:30:00+00:00,-14.5,52.0,Bovada
+2026-12-30T23:03:02Z,16,401874428,Penn State,Kentucky,2026-12-30 20:00:00+00:00,-2.5,45.0,Consensus (6 books)
+2026-12-30T23:03:02Z,16,401874299,Miami,Utah,2026-12-31 00:30:00+00:00,-1.5,60.5,Consensus (10 books)
+2026-12-30T23:03:02Z,16,401874396,SMU,UCLA,2026-12-31 19:00:00+00:00,-8.5,49.0,Consensus (11 books)
+2026-12-30T23:03:02Z,16,401874430,USC,Ole Miss,2026-12-31 20:45:00+00:00,-3.5,68.5,Consensus (10 books)
+2026-12-30T23:03:02Z,16,401874431,Baylor,Missouri,2027-01-01 00:30:00+00:00,-2.5,42.5,Consensus (11 books)
+2026-12-30T23:03:02Z,16,401874395,Iowa State,LSU,2027-01-03 00:30:00+00:00,-7.0,52.5,Consensus (11 books)
