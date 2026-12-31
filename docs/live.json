@@ -17,12 +17,12 @@
  "models": {
   "Verified": {
    "overall": {
-    "games": 647,
-    "wins": 308,
-    "losses": 318,
+    "games": 649,
+    "wins": 309,
+    "losses": 319,
     "pushes": 21,
     "ats_pct": 0.492,
-    "units": -38.0
+    "units": -38.1
    },
    "by_week": {
     "4": {
@@ -114,22 +114,22 @@
      "units": 2.45
     },
     "16": {
-     "games": 31,
-     "wins": 16,
-     "losses": 15,
+     "games": 33,
+     "wins": 17,
+     "losses": 16,
      "pushes": 0,
-     "ats_pct": 0.5161,
-     "units": -0.45
+     "ats_pct": 0.5152,
+     "units": -0.55
     }
    },
    "by_tier": {
     "P4vP4": {
-     "games": 298,
-     "wins": 140,
-     "losses": 148,
+     "games": 300,
+     "wins": 141,
+     "losses": 149,
      "pushes": 10,
-     "ats_pct": 0.4861,
-     "units": -20.72
+     "ats_pct": 0.4862,
+     "units": -20.81
     },
     "G5vG5": {
      "games": 278,
@@ -214,20 +214,20 @@
      "units": 2.3
     },
     "Big 12": {
-     "games": 77,
+     "games": 78,
      "wins": 32,
-     "losses": 38,
+     "losses": 39,
      "pushes": 7,
-     "ats_pct": 0.4571,
-     "units": -8.88
+     "ats_pct": 0.4507,
+     "units": -9.88
     },
     "SEC": {
-     "games": 75,
-     "wins": 31,
+     "games": 76,
+     "wins": 32,
      "losses": 43,
      "pushes": 1,
-     "ats_pct": 0.4189,
-     "units": -14.79
+     "ats_pct": 0.4267,
+     "units": -13.88
     },
     "Pac-12": {
      "games": 10,
@@ -2671,12 +2671,12 @@
     },
     "16": {
      "overall": {
-      "games": 31,
-      "wins": 16,
-      "losses": 15,
+      "games": 33,
+      "wins": 17,
+      "losses": 16,
       "pushes": 0,
-      "ats_pct": 0.5161,
-      "units": -0.45
+      "ats_pct": 0.5152,
+      "units": -0.55
      },
      "by_tier": {
       "CROSS": {
@@ -2704,12 +2704,12 @@
        "units": -2.0
       },
       "P4vP4": {
-       "games": 12,
-       "wins": 6,
-       "losses": 6,
+       "games": 14,
+       "wins": 7,
+       "losses": 7,
        "pushes": 0,
        "ats_pct": 0.5,
-       "units": -0.55
+       "units": -0.64
       }
      },
      "by_conference": {
@@ -2730,12 +2730,12 @@
        "units": 1.73
       },
       "Big 12": {
-       "games": 3,
+       "games": 4,
        "wins": 2,
-       "losses": 1,
+       "losses": 2,
        "pushes": 0,
-       "ats_pct": 0.6667,
-       "units": 0.82
+       "ats_pct": 0.5,
+       "units": -0.18
       },
       "Big Ten": {
        "games": 3,
@@ -2778,12 +2778,12 @@
        "units": -1.0
       },
       "SEC": {
-       "games": 5,
-       "wins": 2,
+       "games": 6,
+       "wins": 3,
        "losses": 3,
        "pushes": 0,
-       "ats_pct": 0.4,
-       "units": -1.18
+       "ats_pct": 0.5,
+       "units": -0.27
       },
       "Sun Belt": {
        "games": 2,
@@ -2812,29 +2812,29 @@
        "units": 1.82
       },
       "3\u20136": {
-       "games": 6,
+       "games": 7,
        "wins": 3,
-       "losses": 3,
+       "losses": 4,
        "pushes": 0,
-       "ats_pct": 0.5,
-       "units": -0.27
+       "ats_pct": 0.4286,
+       "units": -1.27
       },
       "6+": {
-       "games": 14,
-       "wins": 7,
+       "games": 15,
+       "wins": 8,
        "losses": 7,
        "pushes": 0,
-       "ats_pct": 0.5,
-       "units": -0.64
+       "ats_pct": 0.5333,
+       "units": 0.27
       }
      },
      "plays": {
-      "games": 22,
-      "wins": 12,
-      "losses": 10,
+      "games": 24,
+      "wins": 13,
+      "losses": 11,
       "pushes": 0,
-      "ats_pct": 0.5455,
-      "units": 0.91
+      "ats_pct": 0.5417,
+      "units": 0.82
      },
      "by_side": {
       "plays": {
@@ -2847,12 +2847,12 @@
         "units": 1.73
        },
        "Underdog": {
-        "games": 18,
-        "wins": 9,
-        "losses": 9,
+        "games": 20,
+        "wins": 10,
+        "losses": 10,
         "pushes": 0,
         "ats_pct": 0.5,
-        "units": -0.82
+        "units": -0.91
        },
        "Underdog +10 or more": {
         "games": 8,
@@ -2871,12 +2871,12 @@
         "units": -0.36
        },
        "Away team": {
-        "games": 14,
-        "wins": 8,
-        "losses": 6,
+        "games": 16,
+        "wins": 9,
+        "losses": 7,
         "pushes": 0,
-        "ats_pct": 0.5714,
-        "units": 1.27
+        "ats_pct": 0.5625,
+        "units": 1.18
        }
       },
       "all": {
@@ -2889,12 +2889,12 @@
         "units": 1.45
        },
        "Underdog": {
-        "games": 21,
-        "wins": 10,
-        "losses": 11,
+        "games": 23,
+        "wins": 11,
+        "losses": 12,
         "pushes": 0,
-        "ats_pct": 0.4762,
-        "units": -1.91
+        "ats_pct": 0.4783,
+        "units": -2.0
        },
        "Underdog +10 or more": {
         "games": 8,
@@ -2913,32 +2913,32 @@
         "units": -0.64
        },
        "Away team": {
-        "games": 17,
-        "wins": 9,
-        "losses": 8,
+        "games": 19,
+        "wins": 10,
+        "losses": 9,
         "pushes": 0,
-        "ats_pct": 0.5294,
-        "units": 0.18
+        "ats_pct": 0.5263,
+        "units": 0.09
        }
       }
      }
     }
    },
    "plays": {
-    "games": 366,
-    "wins": 181,
-    "losses": 174,
+    "games": 368,
+    "wins": 182,
+    "losses": 175,
     "pushes": 11,
-    "ats_pct": 0.5099,
-    "units": -9.45
+    "ats_pct": 0.5098,
+    "units": -9.54
    },
    "plays_all_games": {
-    "games": 533,
-    "wins": 258,
-    "losses": 259,
+    "games": 535,
+    "wins": 259,
+    "losses": 260,
     "pushes": 16,
     "ats_pct": 0.499,
-    "units": -24.45
+    "units": -24.55
    },
    "by_edge": {
     "No play (<1.5)": {
@@ -2958,20 +2958,20 @@
      "units": 9.08
     },
     "3\u20136": {
-     "games": 144,
+     "games": 145,
      "wins": 65,
-     "losses": 76,
+     "losses": 77,
      "pushes": 3,
-     "ats_pct": 0.461,
-     "units": -16.93
+     "ats_pct": 0.4577,
+     "units": -17.93
     },
     "6+": {
-     "games": 81,
-     "wins": 40,
+     "games": 82,
+     "wins": 41,
      "losses": 38,
      "pushes": 3,
-     "ats_pct": 0.5128,
-     "units": -1.62
+     "ats_pct": 0.519,
+     "units": -0.71
     }
    },
    "plays_by_week": {
@@ -3048,12 +3048,12 @@
      "units": 2.55
     },
     "16": {
-     "games": 22,
-     "wins": 12,
-     "losses": 10,
+     "games": 24,
+     "wins": 13,
+     "losses": 11,
      "pushes": 0,
-     "ats_pct": 0.5455,
-     "units": 0.91
+     "ats_pct": 0.5417,
+     "units": 0.82
     }
    },
    "by_side": {
@@ -3067,12 +3067,12 @@
       "units": -9.55
      },
      "Underdog": {
-      "games": 237,
-      "wins": 119,
-      "losses": 109,
+      "games": 239,
+      "wins": 120,
+      "losses": 110,
       "pushes": 9,
-      "ats_pct": 0.5219,
-      "units": -0.81
+      "ats_pct": 0.5217,
+      "units": -0.9
      },
      "Underdog +10 or more": {
       "games": 98,
@@ -3099,12 +3099,12 @@
       "units": -2.62
      },
      "Away team": {
-      "games": 175,
-      "wins": 86,
-      "losses": 85,
+      "games": 177,
+      "wins": 87,
+      "losses": 86,
       "pushes": 4,
       "ats_pct": 0.5029,
-      "units": -6.82
+      "units": -6.91
      }
     },
     "all": {
@@ -3117,12 +3117,12 @@
       "units": -11.19
      },
      "Underdog": {
-      "games": 325,
-      "wins": 156,
-      "losses": 156,
+      "games": 327,
+      "wins": 157,
+      "losses": 157,
       "pushes": 13,
       "ats_pct": 0.5,
-      "units": -14.17
+      "units": -14.26
      },
      "Underdog +10 or more": {
       "games": 132,
@@ -3149,24 +3149,24 @@
       "units": -4.75
      },
      "Away team": {
-      "games": 251,
-      "wins": 118,
-      "losses": 127,
+      "games": 253,
+      "wins": 119,
+      "losses": 128,
       "pushes": 6,
-      "ats_pct": 0.4816,
-      "units": -19.73
+      "ats_pct": 0.4818,
+      "units": -19.82
      }
     }
    }
   },
   "Flat-corrected": {
    "overall": {
-    "games": 647,
-    "wins": 317,
-    "losses": 309,
+    "games": 649,
+    "wins": 318,
+    "losses": 310,
     "pushes": 21,
     "ats_pct": 0.5064,
-    "units": -20.81
+    "units": -20.9
    },
    "by_week": {
     "4": {
@@ -3258,22 +3258,22 @@
      "units": 2.45
     },
     "16": {
-     "games": 31,
-     "wins": 15,
-     "losses": 16,
+     "games": 33,
+     "wins": 16,
+     "losses": 17,
      "pushes": 0,
-     "ats_pct": 0.4839,
-     "units": -2.36
+     "ats_pct": 0.4848,
+     "units": -2.45
     }
    },
    "by_tier": {
     "P4vP4": {
-     "games": 298,
-     "wins": 148,
-     "losses": 140,
+     "games": 300,
+     "wins": 149,
+     "losses": 141,
      "pushes": 10,
-     "ats_pct": 0.5139,
-     "units": -5.45
+     "ats_pct": 0.5138,
+     "units": -5.54
     },
     "G5vG5": {
      "games": 278,
@@ -3358,20 +3358,20 @@
      "units": 4.21
     },
     "Big 12": {
-     "games": 77,
+     "games": 78,
      "wins": 35,
-     "losses": 35,
+     "losses": 36,
      "pushes": 7,
-     "ats_pct": 0.5,
-     "units": -3.16
+     "ats_pct": 0.493,
+     "units": -4.16
     },
     "SEC": {
-     "games": 75,
-     "wins": 36,
+     "games": 76,
+     "wins": 37,
      "losses": 38,
      "pushes": 1,
-     "ats_pct": 0.4865,
-     "units": -5.26
+     "ats_pct": 0.4933,
+     "units": -4.35
     },
     "Pac-12": {
      "games": 10,
@@ -5815,12 +5815,12 @@
     },
     "16": {
      "overall": {
-      "games": 31,
-      "wins": 15,
-      "losses": 16,
+      "games": 33,
+      "wins": 16,
+      "losses": 17,
       "pushes": 0,
-      "ats_pct": 0.4839,
-      "units": -2.36
+      "ats_pct": 0.4848,
+      "units": -2.45
      },
      "by_tier": {
       "CROSS": {
@@ -5848,12 +5848,12 @@
        "units": -0.09
       },
       "P4vP4": {
-       "games": 12,
-       "wins": 6,
-       "losses": 6,
+       "games": 14,
+       "wins": 7,
+       "losses": 7,
        "pushes": 0,
        "ats_pct": 0.5,
-       "units": -0.55
+       "units": -0.64
       }
      },
      "by_conference": {
@@ -5874,12 +5874,12 @@
        "units": 3.64
       },
       "Big 12": {
-       "games": 3,
+       "games": 4,
        "wins": 1,
-       "losses": 2,
+       "losses": 3,
        "pushes": 0,
-       "ats_pct": 0.3333,
-       "units": -1.09
+       "ats_pct": 0.25,
+       "units": -2.09
       },
       "Big Ten": {
        "games": 3,
@@ -5922,12 +5922,12 @@
        "units": -1.0
       },
       "SEC": {
-       "games": 5,
-       "wins": 3,
+       "games": 6,
+       "wins": 4,
        "losses": 2,
        "pushes": 0,
-       "ats_pct": 0.6,
-       "units": 0.73
+       "ats_pct": 0.6667,
+       "units": 1.64
       },
       "Sun Belt": {
        "games": 2,
@@ -5964,21 +5964,21 @@
        "units": 1.73
       },
       "6+": {
-       "games": 14,
-       "wins": 5,
-       "losses": 9,
+       "games": 16,
+       "wins": 6,
+       "losses": 10,
        "pushes": 0,
-       "ats_pct": 0.3571,
-       "units": -4.45
+       "ats_pct": 0.375,
+       "units": -4.55
       }
      },
      "plays": {
-      "games": 20,
-      "wins": 8,
-      "losses": 12,
+      "games": 22,
+      "wins": 9,
+      "losses": 13,
       "pushes": 0,
-      "ats_pct": 0.4,
-      "units": -4.73
+      "ats_pct": 0.4091,
+      "units": -4.82
      },
      "by_side": {
       "plays": {
@@ -5991,12 +5991,12 @@
         "units": -1.09
        },
        "Underdog": {
-        "games": 17,
-        "wins": 7,
-        "losses": 10,
+        "games": 19,
+        "wins": 8,
+        "losses": 11,
         "pushes": 0,
-        "ats_pct": 0.4118,
-        "units": -3.64
+        "ats_pct": 0.4211,
+        "units": -3.73
        },
        "Underdog +10 or more": {
         "games": 8,
@@ -6015,12 +6015,12 @@
         "units": -3.18
        },
        "Away team": {
-        "games": 13,
-        "wins": 6,
-        "losses": 7,
+        "games": 15,
+        "wins": 7,
+        "losses": 8,
         "pushes": 0,
-        "ats_pct": 0.4615,
-        "units": -1.55
+        "ats_pct": 0.4667,
+        "units": -1.64
        }
       },
       "all": {
@@ -6033,12 +6033,12 @@
         "units": 0.64
        },
        "Underdog": {
-        "games": 24,
-        "wins": 11,
-        "losses": 13,
+        "games": 26,
+        "wins": 12,
+        "losses": 14,
         "pushes": 0,
-        "ats_pct": 0.4583,
-        "units": -3.0
+        "ats_pct": 0.4615,
+        "units": -3.09
        },
        "Underdog +10 or more": {
         "games": 10,
@@ -6057,32 +6057,32 @@
         "units": -1.45
        },
        "Away team": {
-        "games": 20,
-        "wins": 10,
-        "losses": 10,
+        "games": 22,
+        "wins": 11,
+        "losses": 11,
         "pushes": 0,
         "ats_pct": 0.5,
-        "units": -0.91
+        "units": -1.0
        }
       }
      }
     }
    },
    "plays": {
-    "games": 364,
-    "wins": 178,
-    "losses": 175,
+    "games": 366,
+    "wins": 179,
+    "losses": 176,
     "pushes": 11,
     "ats_pct": 0.5042,
-    "units": -13.19
+    "units": -13.28
    },
    "plays_all_games": {
-    "games": 533,
-    "wins": 265,
-    "losses": 252,
+    "games": 535,
+    "wins": 266,
+    "losses": 253,
     "pushes": 16,
-    "ats_pct": 0.5126,
-    "units": -11.08
+    "ats_pct": 0.5125,
+    "units": -11.17
    },
    "by_edge": {
     "No play (<1.5)": {
@@ -6110,12 +6110,12 @@
      "units": -11.45
     },
     "6+": {
-     "games": 72,
-     "wins": 32,
-     "losses": 39,
+     "games": 74,
+     "wins": 33,
+     "losses": 40,
      "pushes": 1,
-     "ats_pct": 0.4507,
-     "units": -9.88
+     "ats_pct": 0.4521,
+     "units": -9.98
     }
    },
    "plays_by_week": {
@@ -6192,12 +6192,12 @@
      "units": 2.55
     },
     "16": {
-     "games": 20,
-     "wins": 8,
-     "losses": 12,
+     "games": 22,
+     "wins": 9,
+     "losses": 13,
      "pushes": 0,
-     "ats_pct": 0.4,
-     "units": -4.73
+     "ats_pct": 0.4091,
+     "units": -4.82
     }
    },
    "by_side": {
@@ -6211,12 +6211,12 @@
       "units": -12.65
      },
      "Underdog": {
-      "games": 231,
-      "wins": 115,
-      "losses": 106,
+      "games": 233,
+      "wins": 116,
+      "losses": 107,
       "pushes": 10,
-      "ats_pct": 0.5204,
-      "units": -1.45
+      "ats_pct": 0.5202,
+      "units": -1.54
      },
      "Underdog +10 or more": {
       "games": 102,
@@ -6243,12 +6243,12 @@
       "units": 4.19
      },
      "Away team": {
-      "games": 198,
-      "wins": 92,
-      "losses": 101,
+      "games": 200,
+      "wins": 93,
+      "losses": 102,
       "pushes": 5,
-      "ats_pct": 0.4767,
-      "units": -17.36
+      "ats_pct": 0.4769,
+      "units": -17.45
      }
     },
     "all": {
@@ -6261,12 +6261,12 @@
       "units": -4.99
      },
      "Underdog": {
-      "games": 314,
-      "wins": 154,
-      "losses": 147,
+      "games": 316,
+      "wins": 155,
+      "losses": 148,
       "pushes": 13,
       "ats_pct": 0.5116,
-      "units": -6.99
+      "units": -7.08
      },
      "Underdog +10 or more": {
       "games": 125,
@@ -6293,12 +6293,12 @@
       "units": 3.0
      },
      "Away team": {
-      "games": 276,
-      "wins": 133,
-      "losses": 135,
+      "games": 278,
+      "wins": 134,
+      "losses": 136,
       "pushes": 8,
       "ats_pct": 0.4963,
-      "units": -14.09
+      "units": -14.18
      }
     }
    }
@@ -6630,12 +6630,12 @@
   },
   "16": {
    "Every underdog": {
-    "games": 31,
-    "wins": 14,
-    "losses": 17,
+    "games": 33,
+    "wins": 15,
+    "losses": 18,
     "pushes": 0,
-    "ats_pct": 0.4516,
-    "units": -4.27
+    "ats_pct": 0.4545,
+    "units": -4.36
    },
    "Every underdog +10 or more": {
     "games": 10,
@@ -6646,31 +6646,31 @@
     "units": -0.45
    },
    "Every favorite": {
-    "games": 31,
-    "wins": 17,
-    "losses": 14,
+    "games": 33,
+    "wins": 18,
+    "losses": 15,
     "pushes": 0,
-    "ats_pct": 0.5484,
-    "units": 1.45
+    "ats_pct": 0.5455,
+    "units": 1.36
    },
    "Every home team": {
-    "games": 31,
-    "wins": 15,
-    "losses": 16,
+    "games": 33,
+    "wins": 16,
+    "losses": 17,
     "pushes": 0,
-    "ats_pct": 0.4839,
-    "units": -2.36
+    "ats_pct": 0.4848,
+    "units": -2.45
    }
   }
  },
  "benchmarks": {
   "Every underdog": {
-   "games": 532,
-   "wins": 259,
-   "losses": 257,
+   "games": 534,
+   "wins": 260,
+   "losses": 258,
    "pushes": 16,
    "ats_pct": 0.5019,
-   "units": -21.56
+   "units": -21.65
   },
   "Every underdog +10 or more": {
    "games": 186,
@@ -6681,20 +6681,20 @@
    "units": -11.09
   },
   "Every favorite": {
-   "games": 532,
-   "wins": 257,
-   "losses": 259,
+   "games": 534,
+   "wins": 258,
+   "losses": 260,
    "pushes": 16,
    "ats_pct": 0.4981,
-   "units": -25.38
+   "units": -25.47
   },
   "Every home team": {
-   "games": 533,
-   "wins": 267,
-   "losses": 250,
+   "games": 535,
+   "wins": 268,
+   "losses": 251,
    "pushes": 16,
    "ats_pct": 0.5164,
-   "units": -7.27
+   "units": -7.36
   }
  },
  "saif": {
