@@ -475,3 +475,4 @@ snapshot_utc,odds_api_id,commence_time,home_team,away_team,close_spread_home,min
 2026-12-31T16:30:02+00:00,74d55d760fa01449a948b2394e5f9b75,2026-12-31T17:00:00Z,Nebraska Cornhuskers,Florida Gators,1.5,1.0,2.0,11,30
 2026-12-31T18:30:01+00:00,4ccfae94cd012a831b8e7b9fbcbe8b02,2026-12-31T19:00:00Z,UCLA Bruins,SMU Mustangs,-10.5,-10.5,-10.0,11,30
 2026-12-31T20:30:01+00:00,6fb5560b2b032d7240a494cbc5000df2,2026-12-31T20:45:00Z,Ole Miss Rebels,USC Trojans,-7.5,-7.5,-7.0,10,15
+2027-01-01T00:00:02+00:00,ed40f38985b21820efafde652ce12530,2027-01-01T00:30:00Z,Missouri Tigers,Baylor Bears,-3.5,-3.5,-3.5,11,30
