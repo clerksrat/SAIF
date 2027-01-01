@@ -476,3 +476,5 @@ snapshot_utc,odds_api_id,commence_time,home_team,away_team,close_spread_home,min
 2026-12-31T18:30:01+00:00,4ccfae94cd012a831b8e7b9fbcbe8b02,2026-12-31T19:00:00Z,UCLA Bruins,SMU Mustangs,-10.5,-10.5,-10.0,11,30
 2026-12-31T20:30:01+00:00,6fb5560b2b032d7240a494cbc5000df2,2026-12-31T20:45:00Z,Ole Miss Rebels,USC Trojans,-7.5,-7.5,-7.0,10,15
 2027-01-01T00:00:02+00:00,ed40f38985b21820efafde652ce12530,2027-01-01T00:30:00Z,Missouri Tigers,Baylor Bears,-3.5,-3.5,-3.5,11,30
+2027-01-01T16:30:01+00:00,366e07cb355b054b5747aa173e789f93,2027-01-01T17:00:00Z,Notre Dame Fighting Irish,Iowa Hawkeyes,-11.0,-11.5,-10.5,11,30
+2027-01-01T20:30:02+00:00,876cebe00ff18f156e21963b04d2db57,2027-01-01T21:00:00Z,Georgia Bulldogs,BYU Cougars,-18.5,-18.5,-17.5,11,30

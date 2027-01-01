@@ -2099,3 +2099,8 @@ logged_utc,week,game_id,away_team,home_team,kickoff_utc,market_spread,market_tot
 2027-01-01T14:03:45Z,16,401874321,Texas,Wake Forest,2027-01-02 01:00:00+00:00,3.5,45.0,Consensus (11 books)
 2027-01-01T14:03:45Z,16,401874432,Oklahoma,Wisconsin,2027-01-02 17:00:00+00:00,2.0,38.0,Consensus (11 books)
 2027-01-01T14:03:45Z,16,401874433,Memphis,Louisiana Tech,2027-01-02 20:30:00+00:00,11.5,55.0,Consensus (11 books)
+2027-01-01T23:03:09Z,16,401874320,Iowa,Notre Dame,2027-01-01 17:00:00+00:00,-11.0,45.0,Bovada
+2027-01-01T23:03:09Z,16,401874342,BYU,Georgia,2027-01-01 21:00:00+00:00,-21.5,49.0,Consensus (6 books)
+2027-01-01T23:03:09Z,16,401874432,Oklahoma,Wisconsin,2027-01-02 17:00:00+00:00,1.5,38.0,Consensus (11 books)
+2027-01-01T23:03:09Z,16,401874321,Texas,Wake Forest,2027-01-02 21:00:00+00:00,3.0,49.0,Consensus (11 books)
+2027-01-01T23:03:09Z,16,401923399,Ohio,North Dakota State,2027-01-02 21:30:00+00:00,-10.0,43.5,Consensus (10 books)
